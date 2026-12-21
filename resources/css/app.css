@@ -1,0 +1,471 @@
+/* =====================================================================
+   LUMIÈRE SKINCARE - storefront design system (Tailwind CSS v4)
+   ===================================================================== */
+@import 'tailwindcss' source(none);
+
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/jost/wght.css';
+
+/* Only scan storefront templates => small CSS bundle. */
+@source '../views/storefront';
+@source '../views/account';
+@source '../views/auth';
+@source '../views/components';
+@source '../views/layouts/storefront.blade.php';
+@source '../views/layouts/auth.blade.php';
+@source '../views/layouts/account.blade.php';
+@source '../views/partials';
+@source '../views/errors';
+@source '../js';
+
+@theme {
+    --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Jost Variable', 'Jost', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Brand palette */
+    --color-ivory: #f8f5ef;
+    --color-cream: #eee8de;
+    --color-champagne: #d6c2a2;
+    --color-champagne-deep: #a98f66;
+    --color-espresso: #342b27;
+    --color-espresso-soft: #6b5d55;
+    --color-sage: #a8b39c;
+    --color-sage-deep: #6f7c62;
+    --color-line: #e3dccf;
+
+    --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-soft: 0 18px 50px -24px rgb(52 43 39 / 0.28);
+    --shadow-card: 0 30px 60px -40px rgb(52 43 39 / 0.35);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-ivory font-sans text-espresso antialiased;
+        font-weight: 400;
+        letter-spacing: 0.005em;
+    }
+
+    /* Reveal animations slide elements in from the side; "clip" (unlike "hidden")
+       prevents the temporary horizontal overflow without breaking position: sticky. */
+    #main {
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+    }
+
+    ::selection {
+        background: var(--color-champagne);
+        color: var(--color-espresso);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-champagne-deep);
+        outline-offset: 3px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    button, [role='button'], summary {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .shell {
+        @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .eyebrow {
+        @apply text-[0.7rem] font-medium uppercase tracking-[0.32em] text-champagne-deep;
+    }
+
+    .display {
+        @apply font-serif text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl xl:text-[5.4rem];
+    }
+
+    .heading {
+        @apply font-serif text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem];
+    }
+
+    .lead {
+        @apply text-base leading-relaxed text-espresso-soft sm:text-lg;
+        font-weight: 300;
+    }
+
+    /* Buttons ------------------------------------------------------- */
+    .btn {
+        @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-8 text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 select-none;
+        transition-timing-function: var(--ease-luxe);
+    }
+
+    .btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-espresso text-ivory hover:bg-[#1f1916] hover:shadow-soft;
+    }
+
+    .btn-champagne {
+        @apply bg-champagne text-espresso hover:bg-[#cdb690];
+    }
+
+    .btn-outline {
+        @apply border border-espresso/30 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory;
+    }
+
+    .btn-light {
+        @apply bg-ivory text-espresso hover:bg-white;
+    }
+
+    .btn-sm {
+        @apply min-h-10 px-5 text-[0.66rem];
+    }
+
+    .btn-block {
+        @apply w-full;
+    }
+
+    .link {
+        @apply relative inline-block text-[0.72rem] font-medium uppercase tracking-[0.24em];
+    }
+
+    .link::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 h-px w-full origin-right scale-x-100 bg-current transition-transform duration-500;
+        transition-timing-function: var(--ease-luxe);
+    }
+
+    .link:hover::after {
+        @apply origin-left scale-x-0;
+    }
+
+    .nav-link {
+        @apply relative text-[0.72rem] font-medium uppercase tracking-[0.22em] text-espresso/80 transition-colors hover:text-espresso;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-espresso transition-transform duration-500;
+        transition-timing-function: var(--ease-luxe);
+    }
+
+    .nav-link:hover::after, .nav-link[aria-current='page']::after {
+        @apply scale-x-100;
+    }
+
+    /* Forms --------------------------------------------------------- */
+    .field-label {
+        @apply mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.2em] text-espresso-soft;
+    }
+
+    .field {
+        @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-espresso placeholder:text-espresso-soft/50 transition-colors duration-300 focus:border-champagne-deep focus:outline-none focus:ring-2 focus:ring-champagne/40;
+    }
+
+    select.field {
+        @apply appearance-none bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b5d55' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+        background-position: right 0.9rem center;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-sm text-red-700;
+    }
+
+    .check {
+        @apply size-[1.05rem] shrink-0 rounded border-line text-espresso accent-espresso;
+    }
+
+    /* Cards / surfaces ---------------------------------------------- */
+    .card {
+        @apply rounded-3xl border border-line/70 bg-white p-6 sm:p-8;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs text-espresso-soft transition-colors;
+    }
+
+    .chip-active {
+        @apply border-espresso bg-espresso text-ivory;
+    }
+
+    .tag {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.18em];
+    }
+
+    .divider {
+        @apply h-px w-full bg-line;
+    }
+
+    /* Rich text (CMS pages) ------------------------------------------ */
+    .prose-luxe {
+        @apply text-[1.02rem] leading-[1.85] text-espresso-soft;
+        font-weight: 300;
+    }
+
+    .prose-luxe h2 {
+        @apply mt-12 mb-4 font-serif text-3xl text-espresso;
+    }
+
+    .prose-luxe h3 {
+        @apply mt-8 mb-3 font-serif text-2xl text-espresso;
+    }
+
+    .prose-luxe p {
+        @apply mb-5;
+    }
+
+    .prose-luxe ul {
+        @apply mb-5 list-disc space-y-2 pl-6;
+    }
+
+    .prose-luxe ol {
+        @apply mb-5 list-decimal space-y-2 pl-6;
+    }
+
+    .prose-luxe a {
+        @apply text-espresso underline underline-offset-4;
+    }
+
+    .prose-luxe strong {
+        @apply font-medium text-espresso;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   Product card
+   --------------------------------------------------------------------- */
+.product-card .product-media img {
+    transition: transform 1.4s var(--ease-luxe), opacity 0.8s var(--ease-luxe);
+}
+
+.product-card:hover .product-media .img-main {
+    transform: scale(1.06);
+}
+
+.product-card .product-actions {
+    transform: translateY(14px);
+    opacity: 0;
+    transition: transform 0.6s var(--ease-luxe), opacity 0.4s ease;
+}
+
+.product-card:hover .product-actions,
+.product-card:focus-within .product-actions {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .product-card .product-actions {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   3D stages (hero + product viewer)
+   The fallback <img> is visible until the WebGL canvas is ready.
+   --------------------------------------------------------------------- */
+.stage-3d {
+    position: relative;
+}
+
+.stage-3d canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-luxe);
+    touch-action: pan-y;
+}
+
+/* Hero only: fade the canvas edges so orbiting rings never end in a hard line. */
+[data-hero-stage].stage-3d canvas {
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 80%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 80%, transparent 100%);
+}
+
+.stage-3d .stage-fallback {
+    transition: opacity 0.9s var(--ease-luxe), transform 1.2s var(--ease-luxe);
+}
+
+.stage-3d.is-ready canvas {
+    opacity: 1;
+}
+
+.stage-3d.is-ready .stage-fallback {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+}
+
+.stage-3d.is-grabbing canvas {
+    cursor: grabbing;
+}
+
+.stage-3d[data-interactive] canvas {
+    cursor: grab;
+}
+
+/* Soft animated background blobs behind the hero */
+.orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: orb-drift 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes orb-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(4%, -6%, 0) scale(1.12); }
+}
+
+/* Marquee */
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* Page intro curtain (only shown when JS is running) */
+.intro-curtain {
+    display: none;
+}
+
+html.js .intro-curtain {
+    display: flex;
+}
+
+html.js.intro-done .intro-curtain {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s var(--ease-luxe), visibility 0s linear 0.9s;
+}
+
+/* Scroll reveal: hidden only when JS + motion are available */
+html.js.motion-ok [data-reveal],
+html.js.motion-ok [data-reveal-group] > * {
+    opacity: 0;
+}
+
+html.js.motion-ok [data-split] {
+    visibility: hidden;
+}
+
+.split-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.split-line > span {
+    display: block;
+    will-change: transform;
+}
+
+/* Image zoom on the product page */
+.zoom-frame {
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.zoom-frame img {
+    transition: transform 0.35s ease-out;
+    will-change: transform;
+}
+
+.zoom-frame.is-zoomed img {
+    transform: scale(2.1);
+}
+
+/* Slide-over panels */
+.drawer-enter { transition: transform 0.7s var(--ease-luxe); }
+.drawer-leave { transition: transform 0.45s ease-in; }
+
+/* Mobile filter panel on the shop page */
+.filter-panel.is-open {
+    display: block !important;
+}
+
+/* Range inputs */
+input[type='range'] {
+    accent-color: var(--color-espresso);
+}
+
+/* Horizontal scroll rows on mobile */
+.snap-row {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.snap-row::-webkit-scrollbar {
+    display: none;
+}
+
+.snap-row > * {
+    scroll-snap-align: start;
+}
+
+/* Rating stars */
+.stars {
+    --rating: 0;
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    background: linear-gradient(90deg, var(--color-champagne-deep) calc(var(--rating) / 5 * 100%), #dcd3c4 calc(var(--rating) / 5 * 100%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stars::before {
+    content: '★★★★★';
+}
+
+/* Reduced motion: no decorative animation at all */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .marquee {
+        animation: none;
+    }
+
+    html.js .intro-curtain {
+        display: none;
+    }
+}

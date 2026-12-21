@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use App\Enums\OrderStatus;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class OrderStatusRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user()->can('orders.manage');
+    }
+
+    /** @return array<string, mixed> */
+    public function rules(): array
+    {
+        return [
+            'status' => ['required', Rule::enum(OrderStatus::class)],
+            'tracking_number' => ['nullable', 'string', 'max:80'],
+            'note' => ['nullable', 'string', 'max:500'],
+        ];
+    }
+}

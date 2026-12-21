@@ -1,0 +1,12 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database/seeders
+        - database/factories
+        - routes
+    level: 2
+    ignoreErrors:
+        - identifier: missingType.iterableValue
