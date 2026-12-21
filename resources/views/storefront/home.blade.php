@@ -18,19 +18,19 @@
                     <p class="lead mt-7 max-w-md" data-reveal data-delay="0.35">{{ $hero->subtitle }}</p>
                 @endif
                 <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" data-reveal data-delay="0.5">
-                    <a href="{{ $hero?->link ?: route('shop.index') }}" class="btn btn-primary">{{ $hero?->cta_label ?: 'Shop the collection' }} <x-icon name="arrow-right" :size="15" /></a>
-                    <a href="{{ route('about') }}" class="link">Our philosophy</a>
+                    <a href="{{ $hero?->link ?: route('shop.index') }}" class="btn btn-primary">{{ $hero?->cta_label ?: __('Shop the collection') }} <x-icon name="arrow-right" :size="15" /></a>
+                    <a href="{{ route('about') }}" class="link">{{ __('Our philosophy') }}</a>
                 </div>
 
                 @if ($heroProduct)
                     <div class="mt-12 hidden max-w-sm items-center gap-4 rounded-3xl border border-line/80 bg-white/70 p-3 pr-5 backdrop-blur-sm sm:flex" data-reveal data-delay="0.65">
                         <img src="{{ $heroProduct->image_url }}" alt="" width="72" height="72" class="size-[4.5rem] rounded-2xl object-cover">
                         <div class="min-w-0 flex-1">
-                            <p class="text-[0.6rem] uppercase tracking-[0.24em] text-espresso-soft">Shown in 3D</p>
+                            <p class="text-[0.6rem] uppercase tracking-[0.24em] text-espresso-soft">{{ __('Shown in 3D') }}</p>
                             <p class="truncate font-serif text-xl">{{ $heroProduct->name }}</p>
                             <x-price :product="$heroProduct" class="!text-sm text-espresso-soft" />
                         </div>
-                        <a href="{{ route('products.show', $heroProduct) }}" class="grid size-11 shrink-0 place-items-center rounded-full bg-espresso text-ivory transition hover:scale-105" aria-label="View {{ $heroProduct->name }}">
+                        <a href="{{ route('products.show', $heroProduct) }}" class="grid size-11 shrink-0 place-items-center rounded-full bg-espresso text-ivory transition hover:scale-105" aria-label="{{ __('View :product', ['product' => $heroProduct->name]) }}">
                             <x-icon name="arrow-up-right" :size="17" />
                         </a>
                     </div>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
                 <p class="pointer-events-none absolute bottom-0 right-2 hidden items-center gap-2 text-[0.62rem] uppercase tracking-[0.26em] text-espresso-soft lg:flex" data-reveal data-delay="1">
-                    <x-icon name="rotate" :size="13" /> Move your cursor to explore
+                    <x-icon name="rotate" :size="13" /> {{ __('Move your cursor to explore') }}
                 </p>
             </div>
         </div>
@@ -73,10 +73,10 @@
         <section class="shell py-24 lg:py-36">
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div>
-                    <p class="eyebrow" data-reveal>Featured collections</p>
-                    <h2 class="heading mt-5 max-w-2xl" data-split>Curated for what your skin <em class="font-normal italic">needs most</em></h2>
+                    <p class="eyebrow" data-reveal>{{ __('Featured collections') }}</p>
+                    <h2 class="heading mt-5 max-w-2xl" data-split>{{ __('Curated for what your skin') }} <em class="font-normal italic">{{ __('needs most') }}</em></h2>
                 </div>
-                <a href="{{ route('shop.index') }}" class="link self-start lg:self-auto" data-reveal>View all products</a>
+                <a href="{{ route('shop.index') }}" class="link self-start lg:self-auto" data-reveal>{{ __('View all products') }}</a>
             </div>
 
             <div class="mt-14 grid gap-6 md:grid-cols-3" data-reveal-group>
@@ -87,10 +87,10 @@
                                 class="size-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105">
                         </div>
                         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/70 via-espresso/25 to-transparent p-7 pt-24 text-ivory">
-                            <p class="text-[0.62rem] uppercase tracking-[0.26em] text-ivory/80">{{ $collection->products_count }} {{ Str::plural('product', $collection->products_count) }}</p>
+                            <p class="text-[0.62rem] uppercase tracking-[0.26em] text-ivory/80">{{ $collection->products_count }} {{ $collection->products_count === 1 ? __('product') : __('products') }}</p>
                             <h3 class="mt-2 font-serif text-4xl">{{ $collection->name }}</h3>
                             <p class="mt-2 max-w-xs text-sm text-ivory/80">{{ $collection->tagline }}</p>
-                            <span class="mt-5 inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.24em]">Discover <x-icon name="arrow-right" :size="14" class="transition-transform duration-500 group-hover:translate-x-1.5" /></span>
+                            <span class="mt-5 inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.24em]">{{ __('Discover') }} <x-icon name="arrow-right" :size="14" class="transition-transform duration-500 group-hover:translate-x-1.5" /></span>
                         </div>
                     </a>
                 @endforeach
@@ -103,8 +103,8 @@
         <section class="bg-white py-24 lg:py-32">
             <div class="shell">
                 <div class="mx-auto max-w-2xl text-center">
-                    <p class="eyebrow" data-reveal>Best sellers</p>
-                    <h2 class="heading mt-5" data-split>The formulas our community <em class="font-normal italic">returns to</em></h2>
+                    <p class="eyebrow" data-reveal>{{ __('Best sellers') }}</p>
+                    <h2 class="heading mt-5" data-split>{{ __('The formulas our community') }} <em class="font-normal italic">{{ __('returns to') }}</em></h2>
                 </div>
                 <div class="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4" data-reveal-group>
                     @foreach ($bestSellers as $product)
@@ -112,7 +112,7 @@
                     @endforeach
                 </div>
                 <div class="mt-16 text-center" data-reveal>
-                    <a href="{{ route('shop.index', ['sort' => 'popular']) }}" class="btn btn-outline">Shop all best sellers</a>
+                    <a href="{{ route('shop.index', ['sort' => 'popular']) }}" class="btn btn-outline">{{ __('Shop all best sellers') }}</a>
                 </div>
             </div>
         </section>
@@ -123,8 +123,8 @@
         <section class="shell py-24 lg:py-36">
             <div class="flex items-end justify-between gap-6">
                 <div>
-                    <p class="eyebrow" data-reveal>Shop by category</p>
-                    <h2 class="heading mt-5" data-split>Build your <em class="font-normal italic">ritual</em></h2>
+                    <p class="eyebrow" data-reveal>{{ __('Shop by category') }}</p>
+                    <h2 class="heading mt-5" data-split>{{ __('Build your') }} <em class="font-normal italic">{{ __('ritual') }}</em></h2>
                 </div>
             </div>
             <div class="snap-row -mx-5 mt-12 flex gap-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-flow-col lg:auto-cols-fr lg:overflow-visible lg:px-0" data-reveal-group>
@@ -135,7 +135,7 @@
                                 class="size-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110">
                         </div>
                         <h3 class="mt-5 font-serif text-2xl transition-colors group-hover:text-champagne-deep">{{ $category->name }}</h3>
-                        <p class="mt-1 text-xs uppercase tracking-[0.2em] text-espresso-soft">{{ $category->products_count }} {{ Str::plural('product', $category->products_count) }}</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.2em] text-espresso-soft">{{ $category->products_count }} {{ $category->products_count === 1 ? __('product') : __('products') }}</p>
                     </a>
                 @endforeach
             </div>
@@ -152,7 +152,7 @@
                     </div>
                     <div class="absolute -bottom-8 -right-3 hidden w-44 rounded-3xl bg-ivory p-6 shadow-soft sm:block lg:-right-10" data-reveal data-delay="0.3">
                         <p class="font-serif text-5xl">{{ $ingredients->count() ? '0'.$ingredients->count() : '' }}</p>
-                        <p class="mt-2 text-xs leading-relaxed text-espresso-soft">hero actives at the heart of every formula</p>
+                        <p class="mt-2 text-xs leading-relaxed text-espresso-soft">{{ __('hero actives at the heart of every formula') }}</p>
                     </div>
                 </div>
                 <div>
@@ -160,7 +160,7 @@
                     <h2 class="heading mt-5" data-split>{{ emphasis($story->title) }}</h2>
                     <p class="lead mt-7 max-w-lg whitespace-pre-line" data-reveal>{{ $story->subtitle }}</p>
                     <div class="mt-10" data-reveal>
-                        <a href="{{ $story->link ?: route('about') }}" class="btn btn-outline">{{ $story->cta_label ?: 'Read our story' }}</a>
+                        <a href="{{ $story->link ?: route('about') }}" class="btn btn-outline">{{ $story->cta_label ?: __('Read our story') }}</a>
                     </div>
                 </div>
             </div>
@@ -173,8 +173,8 @@
         $benefits = [
             ['icon' => 'leaf', 'title' => 'Clean, considered formulas', 'text' => 'No parabens, sulphates or synthetic fragrance — only what your skin can use.'],
             ['icon' => 'shield', 'title' => 'Dermatologist tested', 'text' => 'Every formula is tested for sensitive skin before it earns our name.'],
-            ['icon' => 'truck', 'title' => $threshold > 0 ? 'Free delivery over '.money($threshold) : 'Careful delivery', 'text' => 'Standard delivery in '.setting('delivery_standard_eta', '2-4 business days').', packed plastic-free.'],
-            ['icon' => 'refresh', 'title' => setting('return_window_days', 14).'-day returns', 'text' => 'Not in love? Request a return from your account, no questions asked.'],
+            ['icon' => 'truck', 'title' => $threshold > 0 ? __('Free delivery over :amount', ['amount' => money($threshold)]) : __('Careful delivery'), 'text' => __('Standard delivery in :eta, packed plastic-free.', ['eta' => setting('delivery_standard_eta', '2-4 business days')])],
+            ['icon' => 'refresh', 'title' => __(':days-day returns', ['days' => setting('return_window_days', 14)]), 'text' => __('Not in love? Request a return from your account, no questions asked.')],
         ];
     @endphp
     <section class="shell py-24 lg:py-32">
@@ -182,8 +182,8 @@
             @foreach ($benefits as $benefit)
                 <div class="border-t border-espresso/15 pt-7">
                     <span class="grid size-12 place-items-center rounded-full bg-cream text-champagne-deep"><x-icon :name="$benefit['icon']" /></span>
-                    <h3 class="mt-6 font-serif text-2xl">{{ $benefit['title'] }}</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-espresso-soft">{{ $benefit['text'] }}</p>
+                    <h3 class="mt-6 font-serif text-2xl">{{ __($benefit['title']) }}</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-espresso-soft">{{ __($benefit['text']) }}</p>
                 </div>
             @endforeach
         </div>
@@ -194,9 +194,9 @@
         <section class="bg-white py-24 lg:py-36">
             <div class="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
                 <div class="lg:sticky lg:top-32 lg:self-start">
-                    <p class="eyebrow" data-reveal>Featured ingredients</p>
-                    <h2 class="heading mt-5" data-split>Proven actives, <em class="font-normal italic">gently delivered</em></h2>
-                    <p class="lead mt-7 max-w-md" data-reveal>We formulate with a short list of ingredients backed by published research, at concentrations that work.</p>
+                    <p class="eyebrow" data-reveal>{{ __('Featured ingredients') }}</p>
+                    <h2 class="heading mt-5" data-split>{{ __('Proven actives,') }} <em class="font-normal italic">{{ __('gently delivered') }}</em></h2>
+                    <p class="lead mt-7 max-w-md" data-reveal>{{ __('We formulate with a short list of ingredients backed by published research, at concentrations that work.') }}</p>
                 </div>
                 <ol class="divide-y divide-line border-y border-line" data-reveal-group>
                     @foreach ($ingredients as $i => $ingredient)
@@ -223,12 +223,12 @@
             <div class="shell">
                 <div class="flex items-end justify-between gap-6">
                     <div>
-                        <p class="eyebrow" data-reveal>Testimonials</p>
-                        <h2 class="heading mt-5" data-split>Loved, in their <em class="font-normal italic">own words</em></h2>
+                        <p class="eyebrow" data-reveal>{{ __('Testimonials') }}</p>
+                        <h2 class="heading mt-5" data-split>{{ __('Loved, in their') }} <em class="font-normal italic">{{ __('own words') }}</em></h2>
                     </div>
                     <div class="hidden gap-2 sm:flex">
-                        <button type="button" @click="step(-1)" :disabled="atStart" class="grid size-12 place-items-center rounded-full border border-espresso/25 transition hover:bg-espresso hover:text-ivory disabled:opacity-30" aria-label="Previous testimonials"><x-icon name="arrow-left" :size="17" /></button>
-                        <button type="button" @click="step(1)" :disabled="atEnd" class="grid size-12 place-items-center rounded-full border border-espresso/25 transition hover:bg-espresso hover:text-ivory disabled:opacity-30" aria-label="Next testimonials"><x-icon name="arrow-right" :size="17" /></button>
+                        <button type="button" @click="step(-1)" :disabled="atStart" class="grid size-12 place-items-center rounded-full border border-espresso/25 transition hover:bg-espresso hover:text-ivory disabled:opacity-30" aria-label="{{ __('Previous testimonials') }}"><x-icon name="arrow-left" :size="17" /></button>
+                        <button type="button" @click="step(1)" :disabled="atEnd" class="grid size-12 place-items-center rounded-full border border-espresso/25 transition hover:bg-espresso hover:text-ivory disabled:opacity-30" aria-label="{{ __('Next testimonials') }}"><x-icon name="arrow-right" :size="17" /></button>
                     </div>
                 </div>
             </div>
@@ -241,9 +241,9 @@
                             <figcaption class="mt-8 flex items-center gap-4 border-t border-line pt-6">
                                 <span class="grid size-11 place-items-center rounded-full bg-cream font-serif text-lg">{{ Str::upper(Str::substr($review->user?->name ?? 'L', 0, 1)) }}</span>
                                 <span class="min-w-0">
-                                    <span class="block text-sm font-medium">{{ $review->user?->name ?? 'Skincare customer' }}</span>
+                                    <span class="block text-sm font-medium">{{ $review->user?->name ?? __('Skincare customer') }}</span>
                                     @if ($review->product)
-                                        <a href="{{ route('products.show', $review->product) }}" class="block truncate text-xs text-espresso-soft hover:text-espresso">on {{ $review->product->name }}@if ($review->is_verified_purchase) · Verified buyer @endif</a>
+                                        <a href="{{ route('products.show', $review->product) }}" class="block truncate text-xs text-espresso-soft hover:text-espresso">{{ __('on') }} {{ $review->product->name }}@if ($review->is_verified_purchase) · {{ __('Verified buyer') }} @endif</a>
                                     @endif
                                 </span>
                             </figcaption>
@@ -263,7 +263,7 @@
                     <h2 class="heading mt-5">{{ emphasis($promo->title) }}</h2>
                     <p class="lead mt-6 max-w-md text-espresso/75">{{ $promo->subtitle }}</p>
                     <div class="mt-9">
-                        <a href="{{ $promo->link ?: route('shop.index') }}" class="btn btn-primary">{{ $promo->cta_label ?: 'Shop now' }}</a>
+                        <a href="{{ $promo->link ?: route('shop.index') }}" class="btn btn-primary">{{ $promo->cta_label ?: __('Shop now') }}</a>
                     </div>
                 </div>
                 <div class="relative min-h-[20rem] overflow-hidden lg:min-h-[34rem]">
@@ -277,10 +277,10 @@
     @if ($gallery->isNotEmpty())
         <section class="pb-24 lg:pb-32">
             <div class="shell flex flex-col items-center text-center">
-                <p class="eyebrow" data-reveal>Follow the ritual</p>
+                <p class="eyebrow" data-reveal>{{ __('Follow the ritual') }}</p>
                 <h2 class="heading mt-5" data-split>{{ '@'.Str::of(setting('store_name'))->lower()->ascii()->replace(' ', '') }}</h2>
                 @if (setting('social_instagram'))
-                    <a href="{{ setting('social_instagram') }}" target="_blank" rel="noopener noreferrer" class="link mt-6" data-reveal>Follow us on Instagram</a>
+                    <a href="{{ setting('social_instagram') }}" target="_blank" rel="noopener noreferrer" class="link mt-6" data-reveal>{{ __('Follow us on Instagram') }}</a>
                 @endif
             </div>
             <div class="mt-12 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3 lg:grid-cols-6" data-reveal-group>

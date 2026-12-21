@@ -1,7 +1,7 @@
 @extends('layouts.account')
 
-@section('title', $address->exists ? 'Edit address' : 'New address')
-@section('heading', $address->exists ? 'Edit address' : 'New address')
+@section('title', $address->exists ? __('Edit address') : __('New address'))
+@section('heading', $address->exists ? __('Edit address') : __('New address'))
 
 @section('account')
     <form method="POST" action="{{ $address->exists ? route('account.addresses.update', $address) : route('account.addresses.store') }}" class="card grid gap-5 sm:grid-cols-2">
@@ -18,11 +18,11 @@
         <x-form.input name="postal_code" label="Postal code (optional)" :value="$address->postal_code" maxlength="20" autocomplete="postal-code" />
         <label class="flex min-h-11 items-center gap-3 self-end text-sm">
             <input type="hidden" name="is_default" value="0">
-            <input type="checkbox" name="is_default" value="1" class="check" @checked(old('is_default', $address->is_default))> Use as my default address
+            <input type="checkbox" name="is_default" value="1" class="check" @checked(old('is_default', $address->is_default))> {{ __('Use as my default address') }}
         </label>
         <div class="flex gap-3 sm:col-span-2">
-            <button type="submit" class="btn btn-primary">Save address</button>
-            <a href="{{ route('account.addresses.index') }}" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary">{{ __('Save address') }}</button>
+            <a href="{{ route('account.addresses.index') }}" class="btn btn-outline">{{ __('Cancel') }}</a>
         </div>
     </form>
 @endsection

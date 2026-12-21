@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureEmailIsVerifiedForShop;
 use App\Http\Middleware\EnsureStaff;
+use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Runs on every web request (after the session has started).
         $middleware->web(append: [
+            SetLocale::class,
             SecurityHeaders::class,
             EnsureAccountIsActive::class,
         ]);

@@ -32,7 +32,7 @@
     :class="{ 'overflow-hidden': $store.cart.open || $store.quickView.open || $store.ui.menu || $store.ui.search }"
     @keydown.escape.window="$store.cart.open = false; $store.quickView.open = false; $store.ui.menu = false; $store.ui.search = false">
 
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-ivory">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-ivory">{{ __('Skip to content') }}</a>
 
     {{-- Intro curtain (first page view of a session only) --}}
     <div class="intro-curtain fixed inset-0 z-[90] flex-col items-center justify-center bg-ivory" aria-hidden="true">
@@ -68,25 +68,25 @@
         :class="scrolled ? 'bg-ivory/95 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur-md' : 'bg-transparent'">
         <div class="shell grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center lg:h-20">
             <div class="flex items-center gap-8">
-                <button type="button" class="-ml-2 grid size-11 place-items-center lg:hidden" @click="$store.ui.menu = true" aria-label="Open menu">
+                <button type="button" class="-ml-2 grid size-11 place-items-center lg:hidden" @click="$store.ui.menu = true" aria-label="{{ __('Open menu') }}">
                     <x-icon name="menu" :size="22" />
                 </button>
-                <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+                <nav class="hidden items-center gap-8 lg:flex" aria-label="{{ __('Main navigation') }}">
                     <div class="group relative">
-                        <a href="{{ route('shop.index') }}" class="nav-link" @if (request()->routeIs('shop.*')) aria-current="page" @endif>Shop</a>
+                        <a href="{{ route('shop.index') }}" class="nav-link" @if (request()->routeIs('shop.*')) aria-current="page" @endif>{{ __('Shop') }}</a>
                         <div class="invisible absolute left-0 top-full z-50 w-64 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                             <div class="rounded-2xl border border-line bg-white p-3 shadow-soft">
-                                <a href="{{ route('shop.index') }}" class="block rounded-xl px-4 py-2.5 text-sm transition hover:bg-ivory">All products</a>
+                                <a href="{{ route('shop.index') }}" class="block rounded-xl px-4 py-2.5 text-sm transition hover:bg-ivory">{{ __('All products') }}</a>
                                 @foreach ($navCategories as $category)
                                     <a href="{{ route('shop.index', ['category' => $category->slug]) }}" class="block rounded-xl px-4 py-2.5 text-sm transition hover:bg-ivory">{{ $category->name }}</a>
                                 @endforeach
-                                <a href="{{ route('shop.index', ['sale' => 1]) }}" class="block rounded-xl px-4 py-2.5 text-sm text-champagne-deep transition hover:bg-ivory">Special offers</a>
+                                <a href="{{ route('shop.index', ['sale' => 1]) }}" class="block rounded-xl px-4 py-2.5 text-sm text-champagne-deep transition hover:bg-ivory">{{ __('Special offers') }}</a>
                             </div>
                         </div>
                     </div>
-                    <a href="{{ route('shop.index', ['sort' => 'popular']) }}" class="nav-link">Best sellers</a>
-                    <a href="{{ route('about') }}" class="nav-link" @if (request()->routeIs('about')) aria-current="page" @endif>Our story</a>
-                    <a href="{{ route('contact') }}" class="nav-link" @if (request()->routeIs('contact')) aria-current="page" @endif>Contact</a>
+                    <a href="{{ route('shop.index', ['sort' => 'popular']) }}" class="nav-link">{{ __('Best sellers') }}</a>
+                    <a href="{{ route('about') }}" class="nav-link" @if (request()->routeIs('about')) aria-current="page" @endif>{{ __('Our story') }}</a>
+                    <a href="{{ route('contact') }}" class="nav-link" @if (request()->routeIs('contact')) aria-current="page" @endif>{{ __('Contact') }}</a>
                 </nav>
             </div>
 
@@ -95,6 +95,7 @@
             </a>
 
             <div class="flex items-center justify-end gap-0.5 sm:gap-1.5">
+                <x-locale-switcher class="hidden lg:inline-flex" />
                 @if (auth()->user()?->is_active && auth()->user()->isStaffMember())
                     <a
                         href="{{ route('admin.dashboard') }}"
@@ -126,23 +127,23 @@
                     </a>
                 @endif
                 <button x-data="themeToggle" x-cloak type="button" @click="toggle()"
-                   :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-                   :aria-pressed="isDark.toString()" title="Toggle color theme"
+                   :aria-label="isDark ? '{{ __('Switch to light mode') }}' : '{{ __('Switch to dark mode') }}'"
+                   :aria-pressed="isDark.toString()" title="{{ __('Toggle color theme') }}"
                    class="grid size-10 place-items-center rounded-full transition hover:bg-cream sm:size-11">
                    <span x-show="!isDark"><x-icon name="moon" /></span>
                    <span x-show="isDark"><x-icon name="sun" /></span>
                 </button>
-                <button type="button" class="grid size-10 place-items-center rounded-full transition hover:bg-cream sm:size-11" @click="$store.ui.search = true; $nextTick(() => document.getElementById('site-search').focus())" aria-label="Search">
+                <button type="button" class="grid size-10 place-items-center rounded-full transition hover:bg-cream sm:size-11" @click="$store.ui.search = true; $nextTick(() => document.getElementById('site-search').focus())" aria-label="{{ __('Search') }}">
                     <x-icon name="search" />
                 </button>
-                <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="hidden size-11 place-items-center rounded-full transition hover:bg-cream sm:grid" aria-label="{{ auth()->check() ? 'My account' : 'Sign in' }}">
+                <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="hidden size-11 place-items-center rounded-full transition hover:bg-cream sm:grid" aria-label="{{ auth()->check() ? __('My account') : __('Sign in') }}">
                     <x-icon name="user" />
                 </a>
-                <a href="{{ auth()->check() ? route('account.wishlist') : route('login') }}" class="relative hidden size-11 place-items-center rounded-full transition hover:bg-cream sm:grid" aria-label="Wishlist">
+                <a href="{{ auth()->check() ? route('account.wishlist') : route('login') }}" class="relative hidden size-11 place-items-center rounded-full transition hover:bg-cream sm:grid" aria-label="{{ __('Wishlist') }}">
                     <x-icon name="heart" />
                     <span data-wishlist-count class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-champagne px-1 text-[0.6rem] font-medium {{ $wishlistCount ? '' : 'hidden' }}">{{ $wishlistCount }}</span>
                 </a>
-                <a href="{{ route('cart.index') }}" @click.prevent="$store.cart.show()" class="relative grid size-10 place-items-center rounded-full transition hover:bg-cream sm:-mr-2 sm:size-11" aria-label="Shopping bag">
+                <a href="{{ route('cart.index') }}" @click.prevent="$store.cart.show()" class="relative grid size-10 place-items-center rounded-full transition hover:bg-cream sm:-mr-2 sm:size-11" aria-label="{{ __('Shopping bag') }}">
                     <x-icon name="bag" />
                     <span class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-espresso px-1 text-[0.6rem] font-medium text-ivory"
                         x-show="$store.cart.count > 0" x-text="$store.cart.count" @if (! $cartCount) style="display:none" @endif>{{ $cartCount }}</span>
@@ -154,8 +155,8 @@
     {{-- Flash messages become toasts (and stay readable without JavaScript). --}}
     @foreach (['success' => 'success', 'status' => 'success', 'error' => 'error'] as $key => $type)
         @if (session($key))
-            <div data-flash="{{ session($key) }}" data-flash-type="{{ $type }}"></div>
-            <noscript><div class="shell mt-4"><p class="rounded-2xl border border-line bg-white px-5 py-4 text-sm">{{ session($key) }}</p></div></noscript>
+            <div data-flash="{{ __(session($key)) }}" data-flash-type="{{ $type }}"></div>
+            <noscript><div class="shell mt-4"><p class="rounded-2xl border border-line bg-white px-5 py-4 text-sm">{{ __(session($key)) }}</p></div></noscript>
         @endif
     @endforeach
 
@@ -168,28 +169,28 @@
         <section id="newsletter" class="scroll-mt-24 bg-espresso text-ivory">
             <div class="shell grid gap-10 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
                 <div data-reveal>
-                    <p class="eyebrow !text-champagne">The skincare journal</p>
-                    <h2 class="heading mt-5 max-w-xl">Rituals, launches and quiet <em class="font-normal italic text-champagne">little luxuries</em>.</h2>
+                    <p class="eyebrow !text-champagne">{{ __('The skincare journal') }}</p>
+                    <h2 class="heading mt-5 max-w-xl">{{ __('Rituals, launches and quiet') }} <em class="font-normal italic text-champagne">{{ __('little luxuries') }}</em>.</h2>
                 </div>
                 <div data-reveal data-delay="0.1">
-                    <p class="lead max-w-md text-ivory/70">Join our list for early access to new formulas and members-only offers. One thoughtful letter a month, never more.</p>
+                    <p class="lead max-w-md text-ivory/70">{{ __('Join our list for early access to new formulas and members-only offers. One thoughtful letter a month, never more.') }}</p>
                     @if (session('newsletter_success'))
                         <p class="mt-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-sm" role="status">
-                            <x-icon name="check-circle" class="text-champagne" /> {{ session('newsletter_success') }}
+                            <x-icon name="check-circle" class="text-champagne" /> {{ __(session('newsletter_success')) }}
                         </p>
                     @else
                         <form method="POST" action="{{ route('newsletter.store') }}" class="mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
                             @csrf
-                            <label for="newsletter-email" class="sr-only">E-mail address</label>
-                            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Your e-mail address"
+                            <label for="newsletter-email" class="sr-only">{{ __('E-mail address') }}</label>
+                            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="{{ __('Your e-mail address') }}"
                                 value="{{ $errors->newsletter->any() ? old('email') : '' }}"
                                 class="min-h-12 flex-1 rounded-full border border-white/25 bg-transparent px-6 text-sm text-ivory placeholder:text-ivory/70 focus:border-champagne focus:outline-none">
-                            <button type="submit" class="btn btn-champagne">Subscribe</button>
+                            <button type="submit" class="btn btn-champagne">{{ __('Subscribe') }}</button>
                         </form>
                         @if ($errors->newsletter->any())
                             <p class="mt-3 text-sm text-red-300" role="alert">{{ $errors->newsletter->first('email') }}</p>
                         @endif
-                        <p class="mt-4 text-xs text-ivory/70">By subscribing you agree to our <a class="underline underline-offset-4" href="{{ route('pages.show', 'privacy-policy') }}">privacy policy</a>. Unsubscribe at any time.</p>
+                        <p class="mt-4 text-xs text-ivory/70">{{ __('By subscribing you agree to our') }} <a class="underline underline-offset-4" href="{{ route('pages.show', 'privacy-policy') }}">{{ __('privacy policy') }}</a>. {{ __('Unsubscribe at any time.') }}</p>
                     @endif
                 </div>
             </div>
@@ -214,9 +215,9 @@
             </div>
 
             <nav aria-label="Shop">
-                <h3 class="eyebrow text-espresso">Shop</h3>
+                <h3 class="eyebrow text-espresso">{{ __('Shop') }}</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
-                    <li><a class="transition hover:text-espresso" href="{{ route('shop.index') }}">All products</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('shop.index') }}">{{ __('All products') }}</a></li>
                     @foreach ($navCategories as $category)
                         <li><a class="transition hover:text-espresso" href="{{ route('shop.index', ['category' => $category->slug]) }}">{{ $category->name }}</a></li>
                     @endforeach
@@ -224,19 +225,19 @@
             </nav>
 
             <nav aria-label="Customer care">
-                <h3 class="eyebrow text-espresso">Customer care</h3>
+                <h3 class="eyebrow text-espresso">{{ __('Customer care') }}</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
-                    <li><a class="transition hover:text-espresso" href="{{ route('about') }}">About us</a></li>
-                    <li><a class="transition hover:text-espresso" href="{{ route('contact') }}">Contact</a></li>
-                    <li><a class="transition hover:text-espresso" href="{{ route('faq') }}">FAQ</a></li>
-                    <li><a class="transition hover:text-espresso" href="{{ route('pages.show', 'shipping-policy') }}">Shipping policy</a></li>
-                    <li><a class="transition hover:text-espresso" href="{{ route('pages.show', 'return-policy') }}">Return policy</a></li>
-                    <li><a class="transition hover:text-espresso" href="{{ auth()->check() ? route('account.orders.index') : route('login') }}">Track your order</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('about') }}">{{ __('About us') }}</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('contact') }}">{{ __('Contact') }}</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('faq') }}">{{ __('FAQ') }}</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('pages.show', 'shipping-policy') }}">{{ __('Shipping policy') }}</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ route('pages.show', 'return-policy') }}">{{ __('Return policy') }}</a></li>
+                    <li><a class="transition hover:text-espresso" href="{{ auth()->check() ? route('account.orders.index') : route('login') }}">{{ __('Track your order') }}</a></li>
                 </ul>
             </nav>
 
             <div>
-                <h3 class="eyebrow text-espresso">Visit &amp; contact</h3>
+                <h3 class="eyebrow text-espresso">{{ __('Visit & contact') }}</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
                     @if (setting('contact_address'))
                         <li class="flex gap-3"><x-icon name="pin" :size="16" class="mt-0.5" /> <span>{{ setting('contact_address') }}</span></li>
@@ -256,17 +257,17 @@
 
         <div class="border-t border-espresso/10">
             <div class="shell flex flex-col gap-4 py-7 text-xs text-espresso-soft sm:flex-row sm:items-center sm:justify-between">
-                <p>&copy; {{ now()->year }} {{ $storeName }}. All rights reserved.</p>
+                <p>&copy; {{ now()->year }} {{ $storeName }}. {{ __('All rights reserved.') }}</p>
                 <ul class="flex flex-wrap gap-x-6 gap-y-2">
-                    <li><a class="hover:text-espresso" href="{{ route('pages.show', 'privacy-policy') }}">Privacy policy</a></li>
-                    <li><a class="hover:text-espresso" href="{{ route('pages.show', 'terms-and-conditions') }}">Terms &amp; conditions</a></li>
+                    <li><a class="hover:text-espresso" href="{{ route('pages.show', 'privacy-policy') }}">{{ __('Privacy policy') }}</a></li>
+                    <li><a class="hover:text-espresso" href="{{ route('pages.show', 'terms-and-conditions') }}">{{ __('Terms & conditions') }}</a></li>
                 </ul>
             </div>
         </div>
     </footer>
 
     {{-- Mobile navigation --}}
-    <div x-cloak x-show="$store.ui.menu" class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div x-cloak x-show="$store.ui.menu" class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="{{ __('Menu') }}">
         <div class="absolute inset-0 bg-espresso/40" x-show="$store.ui.menu" x-transition.opacity.duration.400ms @click="$store.ui.menu = false"></div>
         <div class="absolute inset-y-0 left-0 flex w-[min(88vw,24rem)] flex-col bg-ivory"
             x-show="$store.ui.menu"
@@ -274,42 +275,43 @@
             x-transition:leave="drawer-leave" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
             <div class="flex h-[4.5rem] items-center justify-between px-5">
                 <x-logo small />
-                <button type="button" class="-mr-2 grid size-11 place-items-center" @click="$store.ui.menu = false" aria-label="Close menu"><x-icon name="x" :size="22" /></button>
+                <button type="button" class="-mr-2 grid size-11 place-items-center" @click="$store.ui.menu = false" aria-label="{{ __('Close menu') }}"><x-icon name="x" :size="22" /></button>
             </div>
             <nav class="flex-1 overflow-y-auto px-5 pb-8" aria-label="Mobile">
                 <ul class="divide-y divide-line border-y border-line font-serif text-[1.7rem]">
-                    <li><a class="flex min-h-14 items-center justify-between py-3" href="{{ route('shop.index') }}">Shop all <x-icon name="arrow-right" :size="18" /></a></li>
+                    <li><a class="flex min-h-14 items-center justify-between py-3" href="{{ route('shop.index') }}">{{ __('Shop all') }} <x-icon name="arrow-right" :size="18" /></a></li>
                     @foreach ($navCategories as $category)
                         <li><a class="flex min-h-14 items-center py-3" href="{{ route('shop.index', ['category' => $category->slug]) }}">{{ $category->name }}</a></li>
                     @endforeach
-                    <li><a class="flex min-h-14 items-center py-3" href="{{ route('about') }}">Our story</a></li>
+                    <li><a class="flex min-h-14 items-center py-3" href="{{ route('about') }}">{{ __('Our story') }}</a></li>
                 </ul>
                 <ul class="mt-6 space-y-1 text-sm">
-                    <li><a class="flex min-h-11 items-center gap-3" href="{{ auth()->check() ? route('account.dashboard') : route('login') }}"><x-icon name="user" :size="18" /> {{ auth()->check() ? 'My account' : 'Sign in / Register' }}</a></li>
+                    <li><a class="flex min-h-11 items-center gap-3" href="{{ auth()->check() ? route('account.dashboard') : route('login') }}"><x-icon name="user" :size="18" /> {{ auth()->check() ? __('My account') : __('Sign in / Register') }}</a></li>
                     @if (auth()->user()?->is_active && auth()->user()->isStaffMember())
                         <li><a class="flex min-h-11 items-center gap-3 font-medium text-espresso" href="{{ route('admin.dashboard') }}"><x-icon name="grid" :size="18" /> Admin dashboard</a></li>
                     @endif
-                    <li><a class="flex min-h-11 items-center gap-3" href="{{ auth()->check() ? route('account.wishlist') : route('login') }}"><x-icon name="heart" :size="18" /> Wishlist</a></li>
-                    <li><a class="flex min-h-11 items-center gap-3" href="{{ route('faq') }}"><x-icon name="help" :size="18" /> FAQ</a></li>
-                    <li><a class="flex min-h-11 items-center gap-3" href="{{ route('contact') }}"><x-icon name="mail" :size="18" /> Contact</a></li>
+                    <li><a class="flex min-h-11 items-center gap-3" href="{{ auth()->check() ? route('account.wishlist') : route('login') }}"><x-icon name="heart" :size="18" /> {{ __('Wishlist') }}</a></li>
+                    <li><a class="flex min-h-11 items-center gap-3" href="{{ route('faq') }}"><x-icon name="help" :size="18" /> {{ __('FAQ') }}</a></li>
+                    <li><a class="flex min-h-11 items-center gap-3" href="{{ route('contact') }}"><x-icon name="mail" :size="18" /> {{ __('Contact') }}</a></li>
                 </ul>
+                <div class="mt-8 border-t border-line pt-5"><x-locale-switcher /></div>
             </nav>
         </div>
     </div>
 
     {{-- Search overlay --}}
-    <div x-cloak x-show="$store.ui.search" x-transition.opacity.duration.300ms class="fixed inset-0 z-50 bg-ivory/98" role="dialog" aria-modal="true" aria-label="Search">
+    <div x-cloak x-show="$store.ui.search" x-transition.opacity.duration.300ms class="fixed inset-0 z-50 bg-ivory/98" role="dialog" aria-modal="true" aria-label="{{ __('Search') }}">
         <div class="shell flex h-full flex-col pt-6">
             <div class="flex justify-end">
-                <button type="button" class="grid size-11 place-items-center rounded-full hover:bg-cream" @click="$store.ui.search = false" aria-label="Close search"><x-icon name="x" :size="22" /></button>
+                <button type="button" class="grid size-11 place-items-center rounded-full hover:bg-cream" @click="$store.ui.search = false" aria-label="{{ __('Close search') }}"><x-icon name="x" :size="22" /></button>
             </div>
             <form action="{{ route('shop.index') }}" method="GET" class="mx-auto mt-[12vh] w-full max-w-3xl" role="search">
-                <label for="site-search" class="eyebrow">Search the collection</label>
+                <label for="site-search" class="eyebrow">{{ __('Search the collection') }}</label>
                 <div class="mt-4 flex items-center gap-4 border-b border-espresso/40 pb-3">
                     <x-icon name="search" :size="24" />
-                    <input id="site-search" type="search" name="q" maxlength="80" placeholder="Serum, vitamin C, dry skin…" autocomplete="off"
+                    <input id="site-search" type="search" name="q" maxlength="80" placeholder="{{ __('Serum, vitamin C, dry skin…') }}" autocomplete="off"
                         class="w-full bg-transparent font-serif text-3xl placeholder:text-espresso-soft/40 focus:outline-none sm:text-5xl">
-                    <button type="submit" class="grid size-12 shrink-0 place-items-center rounded-full bg-espresso text-ivory" aria-label="Search"><x-icon name="arrow-right" /></button>
+                    <button type="submit" class="grid size-12 shrink-0 place-items-center rounded-full bg-espresso text-ivory" aria-label="{{ __('Search') }}"><x-icon name="arrow-right" /></button>
                 </div>
                 <div class="mt-8 flex flex-wrap gap-2">
                     @foreach ($navCategories as $category)
@@ -321,22 +323,22 @@
     </div>
 
     {{-- Mini cart (content rendered by Blade: storefront/cart/drawer-content) --}}
-    <div x-cloak x-show="$store.cart.open" class="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div x-cloak x-show="$store.cart.open" class="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="{{ __('Shopping bag') }}">
         <div class="absolute inset-0 bg-espresso/40" x-show="$store.cart.open" x-transition.opacity.duration.400ms @click="$store.cart.open = false"></div>
         <aside class="absolute inset-y-0 right-0 flex w-full max-w-[28rem] flex-col bg-ivory shadow-2xl"
             x-show="$store.cart.open"
             x-transition:enter="drawer-enter" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
             x-transition:leave="drawer-leave" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
             <div class="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line px-6">
-                <h2 class="font-serif text-2xl">Your bag <span class="text-base text-espresso-soft" x-show="$store.cart.count > 0" x-text="'(' + $store.cart.count + ')'"></span></h2>
-                <button type="button" class="-mr-2 grid size-11 place-items-center rounded-full hover:bg-cream" @click="$store.cart.open = false" aria-label="Close bag"><x-icon name="x" :size="22" /></button>
+                <h2 class="font-serif text-2xl">{{ __('Your bag') }} <span class="text-base text-espresso-soft" x-show="$store.cart.count > 0" x-text="'(' + $store.cart.count + ')'"></span></h2>
+                <button type="button" class="-mr-2 grid size-11 place-items-center rounded-full hover:bg-cream" @click="$store.cart.open = false" aria-label="{{ __('Close bag') }}"><x-icon name="x" :size="22" /></button>
             </div>
             <div class="relative flex min-h-0 flex-1 flex-col" :class="$store.cart.loading && 'opacity-60'" x-html="$store.cart.html"></div>
         </aside>
     </div>
 
     {{-- Quick view (content rendered by Blade: storefront/shop/quick-view) --}}
-    <div x-cloak x-show="$store.quickView.open" class="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Quick view">
+    <div x-cloak x-show="$store.quickView.open" class="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-label="{{ __('Quick view') }}">
         <div class="absolute inset-0 bg-espresso/45" x-show="$store.quickView.open" x-transition.opacity.duration.400ms @click="$store.quickView.open = false"></div>
         <div class="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-[2rem] bg-ivory shadow-2xl sm:rounded-[2rem]"
             x-show="$store.quickView.open"
@@ -357,7 +359,7 @@
                 class="pointer-events-auto flex max-w-md items-center gap-3 rounded-full px-6 py-3.5 text-sm shadow-soft"
                 :class="toast.type === 'error' ? 'bg-[#7a2e22] text-white' : 'bg-espresso text-ivory'" role="status">
                 <span x-text="toast.message"></span>
-                <button type="button" class="opacity-60 hover:opacity-100" @click="$store.toast.dismiss(toast.id)" aria-label="Dismiss">&times;</button>
+                <button type="button" class="opacity-60 hover:opacity-100" @click="$store.toast.dismiss(toast.id)" aria-label="{{ __('Dismiss') }}">&times;</button>
             </div>
         </template>
     </div>

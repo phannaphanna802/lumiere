@@ -36,7 +36,7 @@ class PaymentService
     public function submitBankTransferProof(Order $order, string $reference, UploadedFile $proof): Payment
     {
         if (! $order->awaitsBankTransferProof()) {
-            throw new DomainException('This order is not waiting for a bank transfer.');
+            throw new DomainException(__('This order is not waiting for a bank transfer.'));
         }
 
         $payment = DB::transaction(function () use ($order, $reference, $proof) {
@@ -71,12 +71,12 @@ class PaymentService
 
             if (! in_array($payment->status, $allowed, true)) {
                 throw new DomainException($payment->method === PaymentMethod::BankTransfer
-                    ? 'Only a bank transfer that is awaiting verification can be confirmed.'
-                    : 'This payment cannot be marked as received.');
+                    ? __('Only a bank transfer that is awaiting verification can be confirmed.')
+                    : __('This payment cannot be marked as received.'));
             }
 
             if (! $payment->order->status->holdsStock()) {
-                throw new DomainException('A cancelled or returned order cannot be marked as paid.');
+                throw new DomainException(__('A cancelled or returned order cannot be marked as paid.'));
             }
 
             $payment->fill([
@@ -100,7 +100,7 @@ class PaymentService
             $payment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
 
             if ($payment->status !== PaymentStatus::AwaitingVerification) {
-                throw new DomainException('Only a payment awaiting verification can be rejected.');
+                throw new DomainException(__('Only a payment awaiting verification can be rejected.'));
             }
 
             $payment->fill(['verified_by' => $admin->id, 'verified_at' => now(), 'note' => $reason]);
@@ -114,7 +114,7 @@ class PaymentService
     public function refund(?Payment $payment, ?User $admin): Payment
     {
         if (! $payment || $payment->status !== PaymentStatus::Paid) {
-            throw new DomainException('Only a paid payment can be refunded.');
+            throw new DomainException(__('Only a paid payment can be refunded.'));
         }
 
         $payment->fill(['refunded_at' => now()]);
@@ -133,7 +133,7 @@ class PaymentService
         if (! $gateway->verify($request, $payment)) {
             $this->activity->log('payment.gateway_rejected', "Unverified {$gateway->key()} callback for order {$payment->order->order_number}", $payment->order);
 
-            throw new DomainException('Payment could not be verified.');
+            throw new DomainException(__('Payment could not be verified.'));
         }
 
         return DB::transaction(function () use ($payment, $gateway, $request) {

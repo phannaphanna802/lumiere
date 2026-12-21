@@ -14,7 +14,7 @@ class WishlistController extends Controller
     public function toggle(Request $request, Product $product, WishlistService $wishlist): JsonResponse|RedirectResponse
     {
         $added = $wishlist->toggle($request->user(), $product);
-        $message = $added ? 'Saved to your wishlist.' : 'Removed from your wishlist.';
+        $message = $added ? __('Saved to your wishlist.') : __('Removed from your wishlist.');
 
         if ($request->expectsJson()) {
             return response()->json(['added' => $added, 'message' => $message, 'count' => $wishlist->ids()->count()]);

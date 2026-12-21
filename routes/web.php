@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Account;
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Storefront;
 use App\Models\Page;
 use Illuminate\Support\Facades\Route;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Route;
 | Storefront (public)
 |--------------------------------------------------------------------------
 */
+
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 Route::get('/', Storefront\HomeController::class)->name('home');
 

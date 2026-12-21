@@ -42,7 +42,7 @@ class OrderService
             }
 
             if ($to === OrderStatus::Refunded && $locked->payment_status !== PaymentStatus::Paid) {
-                throw new InvalidOrderTransitionException('Only a paid order can be refunded.');
+                throw new InvalidOrderTransitionException(__('Only a paid order can be refunded.'));
             }
 
             $locked->status = $to;
@@ -83,7 +83,7 @@ class OrderService
     public function cancelByCustomer(Order $order, User $customer): Order
     {
         if (! $order->canBeCancelledByCustomer()) {
-            throw new InvalidOrderTransitionException('This order can no longer be cancelled. Please contact us.');
+            throw new InvalidOrderTransitionException(__('This order can no longer be cancelled. Please contact us.'));
         }
 
         return $this->transition($order, OrderStatus::Cancelled, $customer, 'Cancelled by customer');
@@ -92,7 +92,7 @@ class OrderService
     public function requestReturn(Order $order, User $customer, string $reason): Order
     {
         if (! $order->canRequestReturn()) {
-            throw new InvalidOrderTransitionException('This order is not eligible for a return.');
+            throw new InvalidOrderTransitionException(__('This order is not eligible for a return.'));
         }
 
         $order->forceFill(['return_reason' => $reason])->save();

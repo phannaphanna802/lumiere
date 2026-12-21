@@ -20,6 +20,24 @@ class StorefrontTest extends TestCase
         $this->get('/this-page-does-not-exist')->assertNotFound();
     }
 
+    public function test_shop_pagination_renders_with_english_and_khmer_labels(): void
+    {
+        for ($i = 1; $i <= (int) config('shop.products_per_page'); $i++) {
+            $this->product(attributes: ['name' => "Pagination Product {$i}"]);
+        }
+
+        $this->product(attributes: ['name' => 'Pagination Product Extra']);
+
+        $this->get('/shop')
+            ->assertOk()
+            ->assertSee('aria-label="Page navigation"', false);
+
+        $this->withSession(['locale' => 'km'])
+            ->get('/shop')
+            ->assertOk()
+            ->assertSee('aria-label="ការរុករកទំព័រ"', false);
+    }
+
     public function test_product_pages_use_photos_and_homepage_keeps_3d_visualization(): void
     {
         $product = $this->product(10, '40.00', null, ['model_type' => 'serum']);
@@ -125,5 +143,51 @@ class StorefrontTest extends TestCase
         $this->post('/contact', ['name' => '', 'email' => 'x', 'subject' => '', 'message' => 'hi'])->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
 
         $this->assertSame(1, ContactMessage::count());
+    }
+
+    public function test_customers_can_switch_languages_while_admin_stays_in_english(): void
+    {
+        $this->from('/login')
+            ->post(route('locale.update'), ['locale' => 'km'])
+            ->assertRedirect();
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('lang="km"', false)
+            ->assertSee('ចូលគណនី');
+
+        $this->get('/shop')
+            ->assertOk()
+            ->assertSee('lang="km"', false)
+            ->assertSee('ហាង')
+            ->assertSee('តម្រង');
+
+        $this->get('/cart')
+            ->assertOk()
+            ->assertSee('កាបូបរបស់អ្នក');
+
+        $this->withSession(['locale' => 'km'])
+            ->get('/admin/login')
+            ->assertOk()
+            ->assertSee('lang="en"', false);
+    }
+
+    public function test_locale_switch_rejects_unsupported_languages(): void
+    {
+        $this->from('/')
+            ->post(route('locale.update'), ['locale' => 'fr'])
+            ->assertRedirect()
+            ->assertSessionHasErrors('locale');
+    }
+
+    public function test_customer_validation_errors_follow_the_selected_locale(): void
+    {
+        $this->withSession(['locale' => 'km'])
+            ->from('/login')
+            ->post('/login', ['email' => '', 'password' => ''])
+            ->assertRedirect()
+            ->assertSessionHasErrors(['email', 'password']);
+
+        $this->assertStringContainsString('អ៊ីមែល', session('errors')->getBag('default')->first('email'));
     }
 }

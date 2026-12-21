@@ -23,6 +23,6 @@
             @include('partials.purchase-form', ['product' => $product, 'context' => 'quick'])
         </div>
 
-        <a href="{{ route('products.show', $product) }}" class="link mt-7" data-stagger>View full details</a>
+        <a href="{{ route('products.show', $product) }}" class="link mt-7" data-stagger>{{ __('View full details') }}</a>
     </div>
 </div>

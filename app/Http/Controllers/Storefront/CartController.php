@@ -58,7 +58,7 @@ class CartController extends Controller
             return redirect()->route('checkout.show');
         }
 
-        return $this->respond($request, "{$product->name} was added to your bag.");
+        return $this->respond($request, __(':product was added to your bag.', ['product' => $product->name]));
     }
 
     public function update(UpdateCartItemRequest $request, CartItem $item): JsonResponse|RedirectResponse
@@ -88,7 +88,7 @@ class CartController extends Controller
         $cart = $this->carts->current();
 
         if (! $cart || $cart->items()->doesntExist()) {
-            return back()->withErrors(['code' => 'Add a product to your bag before applying a coupon.']);
+            return back()->withErrors(['code' => __('Add a product to your bag before applying a coupon.')]);
         }
 
         try {
@@ -112,6 +112,8 @@ class CartController extends Controller
     /** JSON for fetch() requests (progressive enhancement), redirect + flash otherwise. */
     protected function respond(Request $request, string $message, bool $success = true): JsonResponse|RedirectResponse
     {
+        $message = __($message);
+
         if ($request->expectsJson()) {
             return response()->json(
                 ['success' => $success, 'message' => $message, 'count' => $this->carts->count()],

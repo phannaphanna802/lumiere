@@ -20,7 +20,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 via-transparent to-transparent"></div>
             <a href="{{ route('home') }}" class="absolute left-12 top-10 text-espresso" aria-label="Home"><x-logo class="!items-start" /></a>
             <blockquote class="absolute inset-x-12 bottom-12 text-ivory">
-                <p class="font-serif text-4xl leading-tight xl:text-5xl">@yield('quote', 'Your ritual, saved. Orders, favourites and addresses in one calm place.')</p>
+                <p class="font-serif text-4xl leading-tight xl:text-5xl">{{ __(trim($__env->yieldContent('quote', 'Your ritual, saved. Orders, favourites and addresses in one calm place.'))) }}</p>
             </blockquote>
         </aside>
 
@@ -28,23 +28,24 @@
             <div class="flex items-center justify-between lg:justify-end">
                 <a href="{{ route('home') }}" class="lg:hidden" aria-label="Home"><x-logo small /></a>
                 <div class="flex items-center gap-2">
+                    <x-locale-switcher />
                     <button x-data="themeToggle" x-cloak type="button" @click="toggle()"
-                        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-                        :aria-pressed="isDark.toString()" title="Toggle color theme"
+                        :aria-label="isDark ? '{{ __('Switch to light mode') }}' : '{{ __('Switch to dark mode') }}'"
+                        :aria-pressed="isDark.toString()" title="{{ __('Toggle color theme') }}"
                         class="grid size-11 place-items-center rounded-full transition hover:bg-cream">
                         <span x-show="!isDark"><x-icon name="moon" /></span>
                         <span x-show="isDark"><x-icon name="sun" /></span>
                     </button>
-                    <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em] text-espresso-soft hover:text-espresso"><x-icon name="arrow-left" :size="14" /> Back to store</a>
+                    <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em] text-espresso-soft hover:text-espresso"><x-icon name="arrow-left" :size="14" /> {{ __('Back to store') }}</a>
                 </div>
             </div>
 
             <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
                 @if (session('status'))
-                    <p class="mb-8 flex items-start gap-3 rounded-2xl bg-sage/20 px-5 py-4 text-sm" role="status"><x-icon name="check-circle" :size="18" class="mt-0.5 text-sage-deep" /> {{ session('status') }}</p>
+                    <p class="mb-8 flex items-start gap-3 rounded-2xl bg-sage/20 px-5 py-4 text-sm" role="status"><x-icon name="check-circle" :size="18" class="mt-0.5 text-sage-deep" /> {{ __(session('status')) }}</p>
                 @endif
                 @if (session('error'))
-                    <p class="mb-8 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800" role="alert">{{ session('error') }}</p>
+                    <p class="mb-8 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800" role="alert">{{ __(session('error')) }}</p>
                 @endif
                 @yield('content')
             </div>

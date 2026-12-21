@@ -9,6 +9,9 @@ class InvalidOrderTransitionException extends RuntimeException
 {
     public static function between(OrderStatus $from, OrderStatus $to): self
     {
-        return new self("An order cannot move from \"{$from->label()}\" to \"{$to->label()}\".");
+        return new self(__('An order cannot move from ":from" to ":to".', [
+            'from' => __($from->label()),
+            'to' => __($to->label()),
+        ]));
     }
 }

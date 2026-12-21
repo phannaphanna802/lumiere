@@ -26,28 +26,28 @@ class CouponService
     public function validate(Coupon $coupon, int $subtotalCents, ?User $user = null): void
     {
         if (! $coupon->is_active) {
-            throw new CouponException('This coupon is not active.');
+            throw new CouponException(__('This coupon is not active.'));
         }
 
         if ($coupon->starts_at && $coupon->starts_at->isFuture()) {
-            throw new CouponException('This coupon is not valid yet.');
+            throw new CouponException(__('This coupon is not valid yet.'));
         }
 
         if ($coupon->is_expired) {
-            throw new CouponException('This coupon has expired.');
+            throw new CouponException(__('This coupon has expired.'));
         }
 
         if ($coupon->usage_limit !== null && $coupon->used_count >= $coupon->usage_limit) {
-            throw new CouponException('This coupon has reached its usage limit.');
+            throw new CouponException(__('This coupon has reached its usage limit.'));
         }
 
         $minimum = Money::toCents($coupon->min_order_amount);
         if ($subtotalCents < $minimum) {
-            throw new CouponException('This coupon requires a minimum order of '.money($coupon->min_order_amount).'.');
+            throw new CouponException(__('This coupon requires a minimum order of :amount.', ['amount' => money($coupon->min_order_amount)]));
         }
 
         if ($user && $this->timesUsedBy($coupon, $user) >= $coupon->usage_limit_per_user) {
-            throw new CouponException('You have already used this coupon.');
+            throw new CouponException(__('You have already used this coupon.'));
         }
     }
 

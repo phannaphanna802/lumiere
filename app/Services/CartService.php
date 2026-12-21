@@ -89,15 +89,15 @@ class CartService
         $quantity = max(1, $quantity);
 
         if ($product->status->value !== 'active') {
-            throw new InvalidArgumentException('This product is not available.');
+            throw new InvalidArgumentException(__('This product is not available.'));
         }
 
         if ($variant && ($variant->product_id !== $product->id || ! $variant->is_active)) {
-            throw new InvalidArgumentException('This option is not available.');
+            throw new InvalidArgumentException(__('This option is not available.'));
         }
 
         if (! $variant && $product->hasVariants()) {
-            throw new InvalidArgumentException('Please choose a size.');
+            throw new InvalidArgumentException(__('Please choose a size.'));
         }
 
         $cart = $this->currentOrCreate();
@@ -182,7 +182,7 @@ class CartService
 
         foreach ($cart->items as $item) {
             if (! $item->isPurchasable() || $item->availableStock() < 1) {
-                $notices[] = ($item->product?->name ?? 'A product').' is no longer available and was removed from your bag.';
+                $notices[] = __(':product is no longer available and was removed from your bag.', ['product' => $item->product?->name ?? __('A product')]);
                 $item->delete();
 
                 continue;
@@ -190,7 +190,10 @@ class CartService
 
             if ($item->quantity > $item->availableStock()) {
                 $item->update(['quantity' => $item->availableStock()]);
-                $notices[] = "Only {$item->availableStock()} unit(s) of {$item->product->name} are left - your bag was updated.";
+                $notices[] = __('Only :available unit(s) of :product are left - your bag was updated.', [
+                    'available' => $item->availableStock(),
+                    'product' => $item->product->name,
+                ]);
             }
         }
 

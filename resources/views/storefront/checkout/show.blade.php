@@ -1,6 +1,6 @@
 @extends('layouts.storefront')
 
-@section('title', 'Checkout')
+@section('title', __('Checkout'))
 @section('hide_newsletter', true)
 
 @php
@@ -15,14 +15,14 @@
 
 @section('content')
     <section class="shell pb-24 pt-10 lg:pb-32 lg:pt-14" x-data="checkout(@js($selectedDelivery), @js($selectedPayment))">
-        <nav class="text-xs uppercase tracking-[0.2em] text-espresso-soft" aria-label="Breadcrumb">
-            <a href="{{ route('cart.index') }}" class="hover:text-espresso">Bag</a> <span class="mx-2">/</span> <span class="text-espresso">Checkout</span>
+        <nav class="text-xs uppercase tracking-[0.2em] text-espresso-soft" aria-label="{{ __('Breadcrumb') }}">
+            <a href="{{ route('cart.index') }}" class="hover:text-espresso">{{ __('Bag') }}</a> <span class="mx-2">/</span> <span class="text-espresso">{{ __('Checkout') }}</span>
         </nav>
-        <h1 class="display mt-5" data-split>Checkout</h1>
+        <h1 class="display mt-5" data-split>{{ __('Checkout') }}</h1>
 
         @if ($errors->any())
             <div class="mt-8 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800" role="alert">
-                <p class="font-medium">Please check the highlighted fields.</p>
+                <p class="font-medium">{{ __('Please check the highlighted fields.') }}</p>
             </div>
         @endif
 
@@ -43,7 +43,7 @@
 
                 {{-- 1. customer --}}
                 <fieldset>
-                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">1</span> Contact information</legend>
+                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">1</span> {{ __('Contact information') }}</legend>
                     <div class="mt-7 grid gap-5 sm:grid-cols-2">
                         <div class="sm:col-span-2"><x-form.input name="customer_name" label="Full name" :value="$default?->recipient_name ?? $user->name" required autocomplete="name" maxlength="120" /></div>
                         <x-form.input name="customer_email" type="email" label="E-mail" :value="$user->email" required autocomplete="email" maxlength="190" />
@@ -53,16 +53,16 @@
 
                 {{-- 2. shipping address --}}
                 <fieldset>
-                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">2</span> Shipping address</legend>
+                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">2</span> {{ __('Shipping address') }}</legend>
 
                     @if ($addresses->isNotEmpty())
                         <div class="mt-7">
-                            <label for="saved-address" class="field-label">Use a saved address</label>
+                            <label for="saved-address" class="field-label">{{ __('Use a saved address') }}</label>
                             <select id="saved-address" class="field" @change="fill($event.target.value)">
                                 @foreach ($addresses as $address)
                                     <option value="{{ $address->id }}">{{ $address->label }} — {{ $address->one_line }}</option>
                                 @endforeach
-                                <option value="">Enter a new address</option>
+                                <option value="">{{ __('Enter a new address') }}</option>
                             </select>
                         </div>
                     @endif
@@ -77,22 +77,22 @@
                     </div>
                     <label class="mt-5 flex min-h-11 items-center gap-3 text-sm">
                         <input type="hidden" name="save_address" value="0">
-                        <input type="checkbox" name="save_address" value="1" class="check" @checked(old('save_address', $addresses->isEmpty()))> Save this address to my account
+                        <input type="checkbox" name="save_address" value="1" class="check" @checked(old('save_address', $addresses->isEmpty()))> {{ __('Save this address to my account') }}
                     </label>
                 </fieldset>
 
                 {{-- 3. delivery --}}
                 <fieldset>
-                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">3</span> Delivery method</legend>
+                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">3</span> {{ __('Delivery method') }}</legend>
                     <div class="mt-7 grid gap-3">
                         @foreach ($deliveryMethods as $key => $method)
                             <label class="flex cursor-pointer items-center gap-4 rounded-2xl border bg-white p-5 transition" :class="delivery === '{{ $key }}' ? 'border-espresso shadow-soft' : 'border-line'">
                                 <input type="radio" name="delivery_method" value="{{ $key }}" x-model="delivery" class="check !rounded-full" @checked($selectedDelivery === $key)>
                                 <span class="flex-1">
-                                    <span class="block font-medium">{{ $method['label'] }}</span>
+                                    <span class="block font-medium">{{ __($method['label']) }}</span>
                                     <span class="block text-sm text-espresso-soft">{{ $method['eta'] }}</span>
                                 </span>
-                                <span class="text-sm">{{ $summaries[$key]->shippingCents > 0 ? money($summaries[$key]->shipping()) : 'Free' }}</span>
+                                <span class="text-sm">{{ $summaries[$key]->shippingCents > 0 ? money($summaries[$key]->shipping()) : __('Free') }}</span>
                             </label>
                         @endforeach
                     </div>
@@ -101,9 +101,9 @@
 
                 {{-- 4. payment --}}
                 <fieldset>
-                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">4</span> Payment method</legend>
+                    <legend class="flex items-center gap-4 font-serif text-3xl"><span class="grid size-9 place-items-center rounded-full bg-espresso font-sans text-sm text-ivory">4</span> {{ __('Payment method') }}</legend>
                     @if (empty($paymentMethods))
-                        <p class="mt-7 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">No payment method is available at the moment. Please contact us.</p>
+                        <p class="mt-7 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">{{ __('No payment method is available at the moment. Please contact us.') }}</p>
                     @endif
                     <div class="mt-7 grid gap-3">
                         @foreach ($paymentMethods as $method)
@@ -111,14 +111,14 @@
                                 <span class="flex items-center gap-4">
                                     <input type="radio" name="payment_method" value="{{ $method->value }}" x-model="payment" class="check !rounded-full" @checked($selectedPayment === $method->value)>
                                     <span class="flex-1">
-                                        <span class="block font-medium">{{ $method->label() }}</span>
-                                        <span class="block text-sm text-espresso-soft">{{ $method->description() }}</span>
+                                        <span class="block font-medium">{{ __($method->label()) }}</span>
+                                        <span class="block text-sm text-espresso-soft">{{ __($method->description()) }}</span>
                                     </span>
                                     <x-icon :name="$method->value === 'cod' ? 'dollar' : 'card'" class="text-champagne-deep" />
                                 </span>
                                 @if ($method->value === 'bank_transfer')
                                     <span x-show="payment === 'bank_transfer'" @if ($selectedPayment !== 'bank_transfer') x-cloak @endif class="mt-4 block rounded-xl bg-ivory p-4 text-sm leading-relaxed text-espresso-soft">
-                                        After placing the order you will see our bank details ({{ setting('bank_name') }}) and can upload your payment slip. The order is confirmed once our team has verified the transfer.
+                                        {{ __('After placing the order you will see our bank details') }} ({{ setting('bank_name') }}) {{ __('and can upload your payment slip. The order is confirmed once our team has verified the transfer.') }}
                                     </span>
                                 @endif
                             </label>
@@ -133,7 +133,7 @@
             {{-- order summary --}}
             <aside class="lg:sticky lg:top-28 lg:self-start">
                 <div class="card">
-                    <h2 class="font-serif text-3xl">Order summary</h2>
+                    <h2 class="font-serif text-3xl">{{ __('Order summary') }}</h2>
                     <ul class="mt-6 divide-y divide-line">
                         @foreach ($summary->items as $item)
                             <li class="flex gap-4 py-4 first:pt-0">
@@ -159,8 +159,8 @@
                         </div>
                     @endforeach
 
-                    <button type="submit" form="checkout-form" class="btn btn-primary btn-block mt-7" @disabled(empty($paymentMethods))>Place order</button>
-                    <p class="mt-4 text-center text-xs leading-relaxed text-espresso-soft">By placing your order you agree to our <a class="underline underline-offset-4" href="{{ route('pages.show', 'terms-and-conditions') }}">terms</a> and <a class="underline underline-offset-4" href="{{ route('pages.show', 'return-policy') }}">return policy</a>.</p>
+                    <button type="submit" form="checkout-form" class="btn btn-primary btn-block mt-7" @disabled(empty($paymentMethods))>{{ __('Place order') }}</button>
+                    <p class="mt-4 text-center text-xs leading-relaxed text-espresso-soft">{{ __('By placing your order you agree to our') }} <a class="underline underline-offset-4" href="{{ route('pages.show', 'terms-and-conditions') }}">{{ __('terms') }}</a> {{ __('and') }} <a class="underline underline-offset-4" href="{{ route('pages.show', 'return-policy') }}">{{ __('return policy') }}</a>.</p>
                 </div>
             </aside>
         </div>

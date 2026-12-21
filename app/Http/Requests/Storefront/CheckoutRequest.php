@@ -59,6 +59,6 @@ class CheckoutRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['customer_phone.regex' => 'Please enter a valid phone number.'];
+        return ['customer_phone.regex' => __('Please enter a valid phone number.')];
     }
 }

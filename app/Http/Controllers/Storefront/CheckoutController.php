@@ -74,7 +74,7 @@ class CheckoutController extends Controller
             // The transaction was rolled back; drop the invalid coupon and let the customer review the new total.
             $this->carts->removeCoupon($cart);
 
-            return back()->withInput()->with('error', $e->getMessage().' The coupon was removed - please review your total.');
+            return back()->withInput()->with('error', $e->getMessage().' '.__('The coupon was removed - please review your total.'));
         } catch (InsufficientStockException|CheckoutException $e) {
             return redirect()->route('cart.index')->with('error', $e->getMessage());
         }

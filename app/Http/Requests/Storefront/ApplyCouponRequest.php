@@ -19,6 +19,6 @@ class ApplyCouponRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['code.regex' => 'A coupon code may only contain letters, numbers, dashes and underscores.'];
+        return ['code.regex' => __('A coupon code may only contain letters, numbers, dashes and underscores.')];
     }
 }

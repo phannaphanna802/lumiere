@@ -70,10 +70,11 @@ class CheckoutTest extends TestCase
         $customer = $this->customer();
         $this->cartFor($customer, $this->product(), 1);
 
-        $this->actingAs($customer)->post('/checkout', [
+        $this->withSession(['locale' => 'km'])->actingAs($customer)->post('/checkout', [
             'customer_name' => '', 'customer_email' => 'not-an-email', 'customer_phone' => 'abc',
             'delivery_method' => 'teleport', 'payment_method' => 'credit_card',
-        ])->assertSessionHasErrors(['customer_name', 'customer_email', 'customer_phone', 'shipping_line1', 'shipping_city', 'shipping_country', 'delivery_method', 'payment_method']);
+        ])->assertSessionHasErrors(['customer_name', 'customer_email', 'customer_phone', 'shipping_line1', 'shipping_city', 'shipping_country', 'delivery_method', 'payment_method'])
+            ->assertSessionHasErrors(['customer_phone' => 'សូមបញ្ចូលលេខទូរស័ព្ទត្រឹមត្រូវ។']);
 
         $this->assertSame(0, Order::count());
     }

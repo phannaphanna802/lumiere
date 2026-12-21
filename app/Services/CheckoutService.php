@@ -56,18 +56,18 @@ class CheckoutService
         $method = PaymentMethod::from($data['payment_method']);
 
         if (! in_array($method, $this->enabledPaymentMethods(), true)) {
-            throw new CheckoutException('The selected payment method is not available.');
+            throw new CheckoutException(__('The selected payment method is not available.'));
         }
 
         if (! $this->delivery->exists($data['delivery_method'])) {
-            throw new CheckoutException('The selected delivery method is not available.');
+            throw new CheckoutException(__('The selected delivery method is not available.'));
         }
 
         $order = DB::transaction(function () use ($user, $cart, $data, $method) {
             $cart->load(['items.product.images', 'items.variant']);
 
             if ($cart->items->isEmpty()) {
-                throw new CheckoutException('Your bag is empty.');
+                throw new CheckoutException(__('Your bag is empty.'));
             }
 
             // 1) Build the order lines from DATABASE prices (price snapshot).
@@ -76,7 +76,7 @@ class CheckoutService
 
             foreach ($cart->items as $item) {
                 if (! $item->isPurchasable()) {
-                    throw new CheckoutException(($item->product?->name ?? 'A product').' is no longer available.');
+                    throw new CheckoutException(__(':product is no longer available.', ['product' => $item->product?->name ?? __('A product')]));
                 }
 
                 $unit = Money::toCents($item->unitPrice());
@@ -107,7 +107,7 @@ class CheckoutService
                 $coupon = Coupon::query()->lockForUpdate()->find($cart->coupon_id);
 
                 if (! $coupon) {
-                    throw new CouponException('The coupon in your bag is no longer available.');
+                    throw new CouponException(__('The coupon in your bag is no longer available.'));
                 }
 
                 $this->coupons->validate($coupon, $subtotal, $user);

@@ -1,11 +1,11 @@
 @extends('layouts.storefront')
 
-@section('title', 'Our story')
+@section('title', __('Our story'))
 
 @section('content')
     <section class="shell pb-16 pt-12 text-center lg:pb-24 lg:pt-20">
-        <p class="eyebrow" data-reveal>{{ $story?->eyebrow ?? 'Our story' }}</p>
-        <h1 class="display mx-auto mt-6 max-w-5xl" data-split>{{ emphasis($story?->title ?? 'Skincare, *considered*') }}</h1>
+        <p class="eyebrow" data-reveal">{{ $story?->eyebrow ?? __('Our story') }}</p>
+        <h1 class="display mx-auto mt-6 max-w-5xl" data-split>{{ emphasis($story?->title ?? __('Skincare, *considered*')) }}</h1>
         <p class="lead mx-auto mt-8 max-w-2xl whitespace-pre-line" data-reveal>{{ $story?->subtitle }}</p>
     </section>
 
@@ -25,8 +25,8 @@
         ] as [$number, $title, $text])
             <article class="border-t border-espresso/15 pt-8" data-reveal data-delay="{{ $loop->index * 0.1 }}">
                 <p class="font-serif text-3xl text-champagne-deep">{{ $number }}</p>
-                <h2 class="mt-5 font-serif text-4xl">{{ $title }}</h2>
-                <p class="mt-4 leading-relaxed text-espresso-soft">{{ $text }}</p>
+                <h2 class="mt-5 font-serif text-4xl">{{ __($title) }}</h2>
+                <p class="mt-4 leading-relaxed text-espresso-soft">{{ __($text) }}</p>
             </article>
         @endforeach
     </section>
@@ -34,8 +34,8 @@
     @if ($ingredients->isNotEmpty())
         <section class="bg-cream py-24 lg:py-32">
             <div class="shell">
-                <p class="eyebrow" data-reveal>What goes inside</p>
-                <h2 class="heading mt-5 max-w-2xl" data-split>The actives we <em class="font-normal italic">believe in</em></h2>
+                <p class="eyebrow" data-reveal>{{ __('What goes inside') }}</p>
+                <h2 class="heading mt-5 max-w-2xl" data-split>{{ __('The actives we') }} <em class="font-normal italic">{{ __('believe in') }}</em></h2>
                 <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
                     @foreach ($ingredients as $ingredient)
                         <article class="rounded-[2rem] bg-ivory p-8">
@@ -51,10 +51,10 @@
     @endif
 
     <section class="shell py-24 text-center lg:py-32">
-        <h2 class="heading mx-auto max-w-3xl" data-split>Find the formula made for <em class="font-normal italic">your skin</em></h2>
+        <h2 class="heading mx-auto max-w-3xl" data-split>{{ __('Find the formula made for') }} <em class="font-normal italic">{{ __('your skin') }}</em></h2>
         <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
-            <a href="{{ route('shop.index') }}" class="btn btn-primary">Shop the collection</a>
-            <a href="{{ route('contact') }}" class="btn btn-outline">Talk to us</a>
+            <a href="{{ route('shop.index') }}" class="btn btn-primary">{{ __('Shop the collection') }}</a>
+            <a href="{{ route('contact') }}" class="btn btn-outline">{{ __('Talk to us') }}</a>
         </div>
     </section>
 @endsection

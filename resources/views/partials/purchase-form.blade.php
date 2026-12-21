@@ -39,10 +39,10 @@
 
     {{-- stock status --}}
     <p class="mt-4 flex items-center gap-2.5 text-sm" role="status">
-        <template x-if="current.stock < 1"><span class="flex items-center gap-2.5 text-rose-700"><span class="size-2 rounded-full bg-rose-700"></span> Out of stock</span></template>
-        <template x-if="current.stock > 0 && current.low"><span class="flex items-center gap-2.5 text-amber-800"><span class="size-2 rounded-full bg-amber-500"></span> <span x-text="'Only ' + current.stock + ' left'"></span></span></template>
-        <template x-if="current.stock > 0 && !current.low"><span class="flex items-center gap-2.5 text-sage-deep"><span class="size-2 rounded-full bg-sage-deep"></span> In stock, ready to ship</span></template>
-        <noscript>{{ $initial['stock'] > 0 ? 'In stock' : 'Out of stock' }}</noscript>
+        <template x-if="current.stock < 1"><span class="flex items-center gap-2.5 text-rose-700"><span class="size-2 rounded-full bg-rose-700"></span> {{ __('Out of stock') }}</span></template>
+        <template x-if="current.stock > 0 && current.low"><span class="flex items-center gap-2.5 text-amber-800"><span class="size-2 rounded-full bg-amber-500"></span> <span x-text="@js(__('Only')) + ' ' + current.stock + ' ' + @js(__('left'))"></span></span></template>
+        <template x-if="current.stock > 0 && !current.low"><span class="flex items-center gap-2.5 text-sage-deep"><span class="size-2 rounded-full bg-sage-deep"></span> {{ __('In stock, ready to ship') }}</span></template>
+        <noscript>{{ $initial['stock'] > 0 ? __('In stock') : __('Out of stock') }}</noscript>
     </p>
 
     <form method="POST" action="{{ route('cart.store') }}" class="mt-7 space-y-6"
@@ -52,7 +52,7 @@
 
         @if ($variants->isNotEmpty())
             <fieldset>
-                <legend class="field-label">Size</legend>
+                <legend class="field-label">{{ __('Size') }}</legend>
                 <div class="flex flex-wrap gap-2.5">
                     @foreach ($variants as $variant)
                         <label class="cursor-pointer">
@@ -67,19 +67,19 @@
 
         <div class="flex flex-wrap items-end gap-3">
             <div>
-                <label for="qty-{{ $product->id }}-{{ $context ?? 'page' }}" class="field-label">Quantity</label>
+                <label for="qty-{{ $product->id }}-{{ $context ?? 'page' }}" class="field-label">{{ __('Quantity') }}</label>
                 <div class="inline-flex h-12 items-center rounded-full border border-line bg-white">
-                    <button type="button" class="grid size-12 place-items-center rounded-full disabled:opacity-30" @click="decrease()" :disabled="qty <= 1" aria-label="Decrease quantity"><x-icon name="minus" :size="15" /></button>
+                    <button type="button" class="grid size-12 place-items-center rounded-full disabled:opacity-30" @click="decrease()" :disabled="qty <= 1" aria-label="{{ __('Decrease quantity') }}"><x-icon name="minus" :size="15" /></button>
                     <input id="qty-{{ $product->id }}-{{ $context ?? 'page' }}" type="number" name="quantity" x-model.number="qty" value="1" min="1" max="{{ $maxPerItem }}" :max="maxQty" inputmode="numeric"
                         class="w-10 bg-transparent text-center text-sm [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none">
-                    <button type="button" class="grid size-12 place-items-center rounded-full disabled:opacity-30" @click="increase()" :disabled="qty >= maxQty" aria-label="Increase quantity"><x-icon name="plus" :size="15" /></button>
+                    <button type="button" class="grid size-12 place-items-center rounded-full disabled:opacity-30" @click="increase()" :disabled="qty >= maxQty" aria-label="{{ __('Increase quantity') }}"><x-icon name="plus" :size="15" /></button>
                 </div>
             </div>
             <button type="submit" class="btn btn-primary min-w-44 flex-1" :disabled="current.stock < 1" @disabled($initial['stock'] < 1)>
-                <span x-text="current.stock < 1 ? 'Sold out' : 'Add to bag'">{{ $initial['stock'] < 1 ? 'Sold out' : 'Add to bag' }}</span>
+                <span x-text="current.stock < 1 ? @js(__('Sold out')) : @js(__('Add to bag'))">{{ $initial['stock'] < 1 ? __('Sold out') : __('Add to bag') }}</span>
             </button>
         </div>
 
-        <button type="submit" name="buy_now" value="1" class="btn btn-outline btn-block" :disabled="current.stock < 1" @disabled($initial['stock'] < 1)>Buy now</button>
+        <button type="submit" name="buy_now" value="1" class="btn btn-outline btn-block" :disabled="current.stock < 1" @disabled($initial['stock'] < 1)>{{ __('Buy now') }}</button>
     </form>
 </div>
