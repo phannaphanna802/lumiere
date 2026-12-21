@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LUMIÈRE SKINCARE
 
 Premium 3D skincare e-commerce + Admin Dashboard — **Laravel 13 · PHP 8.3+ · MySQL · Blade · Tailwind CSS · Alpine.js · Three.js · GSAP**.
@@ -226,3 +227,6 @@ CSRF លើគ្រប់ form · Form Request validation · Eloquent/bound par
  #   l u m i e r e  
  #   l u m i e r e  
  
+=======
+# lumiere
+>>>>>>> 3c0a4973a7b54e7ea23d2b730fe35681499e6dbd
