@@ -53,7 +53,7 @@ class ProductController extends Controller
     public function create(): View
     {
         return view('admin.products.form', $this->formData(new Product([
-            'status' => ProductStatus::Draft, 'low_stock_threshold' => 5, 'model_color' => '#D6C2A2',
+            'status' => ProductStatus::Draft, 'low_stock_threshold' => 5, 'model_color' => '#FFB703',
         ])));
     }
 

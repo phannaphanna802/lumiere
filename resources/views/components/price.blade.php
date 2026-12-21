@@ -9,7 +9,7 @@
     @elseif ($hasVariants)
         <span>{{ money($prices->min()) }}</span>
     @elseif ($product->is_on_sale)
-        <span class="text-[#9a4a35]">{{ money($product->sale_price) }}</span>
+        <span class="text-champagne-deep">{{ money($product->sale_price) }}</span>
         <s class="text-[0.85em] text-espresso-soft/70">{{ money($product->price) }}</s>
     @else
         <span>{{ money($product->price) }}</span>

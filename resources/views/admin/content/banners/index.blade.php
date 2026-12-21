@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Banners & hero')
-@section('subtitle', 'Homepage hero, promotional banner, brand story and the announcement bar')
+@section('subtitle', 'Homepage hero, promotional banner, store story and the announcement bar')
 
 @section('actions')
     <a href="{{ route('admin.banners.create') }}" class="a-btn a-btn-primary"><x-icon name="plus" size="15" /> New banner</a>
@@ -11,7 +11,7 @@
     $help = [
         'hero' => 'The first active hero is used for the headline next to the 3D product.',
         'promo' => 'The first active promotional banner is shown lower on the homepage.',
-        'story' => 'The first active brand story is shown on the homepage and the About page.',
+        'story' => 'The first active store story is shown on the homepage and the About page.',
         'announcement' => 'All active announcements rotate in the bar at the very top of the store.',
     ];
 @endphp

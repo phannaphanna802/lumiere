@@ -10,7 +10,7 @@ class Banner extends Model
     public const PLACEMENTS = [
         'hero' => 'Hero (homepage top)',
         'promo' => 'Promotional banner',
-        'story' => 'Brand story',
+        'story' => 'Store story',
         'announcement' => 'Announcement bar',
     ];
 

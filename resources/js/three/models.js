@@ -1,16 +1,16 @@
 /**
- * LUMIÈRE - procedural 3D packaging models.
+ * Procedural 3D packaging models.
  *
  * Every model is built in code from primitive / lathe geometry, so there are
- * no model files to download and nothing to license: the bottles are original.
+ * no model files to download: the packaging is generated in the browser.
  * Each builder returns a THREE.Group that is centred and normalised to the
- * same height, ready for the hero scene and the product viewer.
+ * same height, ready for the homepage hero scene.
  */
 import * as THREE from 'three';
 
-const GOLD = '#c8ad82';
-const IVORY = '#f3ede2';
-const INK = '#342b27';
+const GOLD = '#FFB703';
+const IVORY = '#F7F5F2';
+const INK = '#0B1320';
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -19,10 +19,10 @@ const lathe = (profile, segments = 72) =>
 
 /** Canvas texture for printed labels - no image download needed. */
 export function createLabelTexture({
-    title = 'LUMIÈRE',
+    title = '',
     line1 = 'Radiance Serum',
     line2 = '30 ml · 1.0 fl oz',
-    background = '#f4efe6',
+    background = '#F7F5F2',
     ink = INK,
     width = 1024,
     height = 640,
@@ -306,7 +306,7 @@ const LABEL_PRESETS = {
  * @param {'serum'|'jar'|'pump'|'tube'} type
  * @param {{color?: string, quality?: 'high'|'low', name?: string}} options
  */
-export function buildModel(type, { color = '#d6c2a2', quality = 'high', name = 'Skincare' } = {}) {
+export function buildModel(type, { color = '#FFB703', quality = 'high', name = 'Skincare' } = {}) {
     const key = BUILDERS[type] ? type : 'serum';
     const preset = LABEL_PRESETS[key];
     let label;
@@ -357,17 +357,11 @@ function createTubeTexture(name, line2) {
     // v runs from the cap (bottom of the canvas) to the seal, so the artwork is
     // drawn upright in the upper half; u = 0.5 is the front of the tube.
     ctx.fillStyle = INK;
-    const serif = '"Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif';
     const sans = '"Jost Variable", "Jost", Helvetica, Arial, sans-serif';
     const cx = canvas.width / 2;
 
-    ctx.font = `500 ${size * 0.105}px ${serif}`;
-    drawSpaced(ctx, 'LUMIÈRE', cx, size * 0.36, size * 0.02);
-    ctx.globalAlpha = 0.55;
-    ctx.fillRect(cx - 40, size * 0.46, 80, 3);
-    ctx.globalAlpha = 1;
     ctx.font = `400 ${size * 0.036}px ${sans}`;
-    drawSpaced(ctx, name.toUpperCase(), cx, size * 0.53, size * 0.01);
+    drawSpaced(ctx, name.toUpperCase(), cx, size * 0.45, size * 0.01);
     ctx.globalAlpha = 0.7;
     ctx.font = `400 ${size * 0.028}px ${sans}`;
     drawSpaced(ctx, line2, cx, size * 0.6, size * 0.005);

@@ -14,12 +14,9 @@
             @if (! $product->in_stock)
                 <span class="tag bg-espresso text-ivory">Sold out</span>
             @elseif ($product->is_on_sale && ! $hasVariants)
-                <span class="tag bg-white text-[#9a4a35]">−{{ $product->discount_percent }}%</span>
+                <span class="tag bg-[#FFB703] text-[#0B1320]">−{{ $product->discount_percent }}%</span>
             @elseif ($product->is_featured)
                 <span class="tag bg-white/90 text-espresso">Signature</span>
-            @endif
-            @if ($product->has3dModel())
-                <span class="tag gap-1.5 bg-white/90 text-espresso"><x-icon name="cube" :size="12" /> 3D</span>
             @endif
         </div>
 

@@ -184,12 +184,12 @@
             </section>
 
             <section class="a-card">
-                <div class="a-card-head"><h2 class="a-card-title">3D viewer</h2></div>
+                <div class="a-card-head"><h2 class="a-card-title">Homepage 3D visualization</h2></div>
                 <div class="a-card-body space-y-4">
-                    <x-admin.field name="model_type" label="3D model" :options="$modelTypes" :value="$product->model_type" placeholder="No 3D model" hint="The packaging shape rendered by the interactive viewer." />
+                    <x-admin.field name="model_type" label="Packaging shape" :options="$modelTypes" :value="$product->model_type" placeholder="No 3D model" hint="Optional. Used only in the homepage 3D visualization; product pages show uploaded photos." />
                     <div>
-                        <label for="f-model_color" class="a-label">Packaging colour</label>
-                        <input id="f-model_color" type="color" name="model_color" value="{{ old('model_color', $product->model_color ?: '#D6C2A2') }}" class="h-10 w-full cursor-pointer rounded-lg border border-line bg-white p-1">
+                        <label for="f-model_color" class="a-label">Visualization colour</label>
+                        <input id="f-model_color" type="color" name="model_color" value="{{ old('model_color', $product->model_color ?: '#FFB703') }}" class="h-10 w-full cursor-pointer rounded-lg border border-line bg-white p-1">
                         @error('model_color') <p class="a-error">{{ $message }}</p> @enderror
                     </div>
                 </div>

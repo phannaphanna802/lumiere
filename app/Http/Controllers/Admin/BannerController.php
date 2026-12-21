@@ -10,7 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
- * Homepage banners: hero content, promotional section, brand story, announcement bar.
+ * Homepage banners: hero content, promotional section, store story, announcement bar.
  */
 class BannerController extends Controller
 {

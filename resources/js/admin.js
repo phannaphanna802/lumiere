@@ -4,8 +4,11 @@
  * All data comes from Laravel: charts read JSON that Blade printed into the page.
  */
 import Alpine from 'alpinejs';
+import { registerThemeToggle } from './modules/theme.js';
 
 document.addEventListener('alpine:init', () => {
+    registerThemeToggle(Alpine);
+
     // Sidebar: collapsible on desktop (remembered), slide-over on mobile.
     Alpine.data('adminShell', () => ({
         collapsed: false,
@@ -81,12 +84,12 @@ document.addEventListener('submit', (event) => {
    <canvas data-chart='{"type":"line","labels":[...],"datasets":[...]}'>      */
 
 const palette = {
-    brand: '#342b27',
-    accent: '#a98f66',
-    champagne: '#d6c2a2',
-    sage: '#8f9c82',
-    cream: '#eee8de',
-    series: ['#342b27', '#a98f66', '#8f9c82', '#d6c2a2', '#b98a7a', '#6f7c62', '#c9b79c', '#9b928b', '#7a6a5f'],
+    brand: '#0B1320',
+    accent: '#2A9D8F',
+    champagne: '#FFB703',
+    sage: '#1F3A5F',
+    cream: '#F7F5F2',
+    series: ['#0B1320', '#1F3A5F', '#2A9D8F', '#FFB703', '#456B95', '#62B8AC', '#FFC943', '#71849A', '#8FD0C7'],
 };
 
 async function renderCharts() {
@@ -101,10 +104,10 @@ async function renderCharts() {
 
     Chart.defaults.font.family = "'Inter Variable', Inter, system-ui, sans-serif";
     Chart.defaults.font.size = 11;
-    Chart.defaults.color = '#6b625c';
+    Chart.defaults.color = '#1F3A5F';
     Chart.defaults.plugins.legend.labels.usePointStyle = true;
     Chart.defaults.plugins.legend.labels.boxHeight = 6;
-    Chart.defaults.plugins.tooltip.backgroundColor = '#1f1a17';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#0B1320';
     Chart.defaults.plugins.tooltip.padding = 10;
     Chart.defaults.plugins.tooltip.cornerRadius = 8;
 
@@ -147,7 +150,7 @@ async function renderCharts() {
         const valueAxis = {
             beginAtZero: true,
             border: { display: false },
-            grid: { color: '#f0ede8' },
+            grid: { color: '#E1E6EC' },
             ticks: { maxTicksLimit: 6, callback: (value) => (config.money ? money(value) : value) },
         };
         const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 14 } };

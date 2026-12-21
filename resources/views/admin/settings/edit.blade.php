@@ -19,7 +19,7 @@
                 <x-admin.field name="store_tagline" label="Tagline" :value="setting('store_tagline')" maxlength="160" />
                 <div x-data="imagePreview(@js(setting('store_logo') ? [media_url(setting('store_logo'))] : []))">
                     <x-admin.field name="logo" type="file" label="Logo" accept="image/jpeg,image/png,image/webp" @change="pick($event)"
-                                   hint="Optional. JPG, PNG or WebP, max 1 MB. Without a logo the store name is set in the brand typeface." />
+                                   hint="Optional. JPG, PNG or WebP, max 1 MB. Without a logo the store name is set in the display typeface." />
                     <template x-for="url in previews" :key="url">
                         <img :src="url" alt="Logo preview" class="mt-3 h-12 w-auto rounded border border-line bg-white p-1">
                     </template>

@@ -24,7 +24,7 @@
                                    hint="Wrap words in *asterisks* to set them in italics. A new line starts a new headline line." />
                 </div>
                 <div class="sm:col-span-2" x-show="placement !== 'announcement'">
-                    <x-admin.field name="subtitle" type="textarea" rows="4" label="Text" :value="$banner->subtitle" maxlength="2000" hint="An empty line starts a new paragraph (brand story)." />
+                    <x-admin.field name="subtitle" type="textarea" rows="4" label="Text" :value="$banner->subtitle" maxlength="2000" hint="An empty line starts a new paragraph (store story)." />
                 </div>
                 <x-admin.field name="cta_label" label="Button label" :value="$banner->cta_label" maxlength="60" placeholder="Shop the collection" x-bind:disabled="placement === 'announcement'" />
                 <x-admin.field name="cta_url" label="Link" :value="$banner->cta_url" maxlength="255" placeholder="/shop" hint="Start with “/” for a page of this store, or with https:// for another site." />

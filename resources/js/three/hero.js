@@ -15,7 +15,7 @@ export function initHero(container) {
 
     /* Product ----------------------------------------------------------- */
     const product = buildModel(container.dataset.model || 'serum', {
-        color: container.dataset.color || '#d9a45b',
+        color: container.dataset.color || '#FFB703',
         name: container.dataset.name || 'Radiance Serum',
         quality,
     });
@@ -37,7 +37,7 @@ export function initHero(container) {
 
     const halo = new THREE.Mesh(
         new THREE.TorusGeometry(1.7, 0.011, 16, 160),
-        new THREE.MeshStandardMaterial({ color: '#c8ad82', metalness: 1, roughness: 0.25 }),
+        new THREE.MeshStandardMaterial({ color: '#FFB703', metalness: 1, roughness: 0.25 }),
     );
     halo.position.set(0.1, 0.1, -1.6);
     halo.rotation.set(1.05, 0.3, 0);
@@ -51,12 +51,12 @@ export function initHero(container) {
     });
 
     const pearls = [
-        { color: '#e9dcc6', r: 0.34, pos: [-1.55, 1.45, -1.2], speed: 0.6 },
-        { color: '#a8b39c', r: 0.2, pos: [1.5, 1.75, -0.6], speed: 0.9 },
-        { color: '#d6c2a2', r: 0.14, pos: [1.4, -1.3, 0.6], speed: 1.2 },
-        { color: '#f4ede1', r: 0.24, pos: [-1.4, -1.25, 0.3], speed: 0.75 },
-        { color: '#c8ad82', r: 0.09, pos: [-0.95, 1.9, 0.5], speed: 1.4, metal: true },
-        { color: '#a8b39c', r: 0.1, pos: [0.9, -1.85, -0.4], speed: 1.1 },
+        { color: '#F7F5F2', r: 0.34, pos: [-1.55, 1.45, -1.2], speed: 0.6 },
+        { color: '#2A9D8F', r: 0.2, pos: [1.5, 1.75, -0.6], speed: 0.9 },
+        { color: '#FFB703', r: 0.14, pos: [1.4, -1.3, 0.6], speed: 1.2 },
+        { color: '#1F3A5F', r: 0.24, pos: [-1.4, -1.25, 0.3], speed: 0.75 },
+        { color: '#FFB703', r: 0.09, pos: [-0.95, 1.9, 0.5], speed: 1.4, metal: true },
+        { color: '#2A9D8F', r: 0.1, pos: [0.9, -1.85, -0.4], speed: 1.1 },
     ].map((cfg, i) => {
         const material = cfg.metal
             ? new THREE.MeshStandardMaterial({ color: cfg.color, metalness: 1, roughness: 0.25 })
@@ -80,7 +80,7 @@ export function initHero(container) {
     const dustGeometry = new THREE.BufferGeometry();
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({
-        color: '#b89a68', size: 0.028, transparent: true, opacity: 0.7, sizeAttenuation: true, depthWrite: false,
+        color: '#FFB703', size: 0.028, transparent: true, opacity: 0.7, sizeAttenuation: true, depthWrite: false,
     }));
     decor.add(dust);
 

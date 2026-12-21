@@ -30,7 +30,7 @@
 @endphp
 <div x-data="purchase(@js($config))" class="{{ $class ?? '' }}">
     <p class="flex items-baseline gap-3 text-2xl">
-        <span x-text="current.price" @class(['text-[#9a4a35]' => $initial['compare']]) :class="current.compare && 'text-[#9a4a35]'">{{ $initial['price'] }}</span>
+        <span x-text="current.price" @class(['text-champagne-deep' => $initial['compare']]) :class="current.compare && 'text-champagne-deep'">{{ $initial['price'] }}</span>
         <s class="text-base text-espresso-soft/70" x-show="current.compare" x-text="current.compare" @if (! $initial['compare']) style="display:none" @endif>{{ $initial['compare'] }}</s>
         @if ($product->size_label && $variants->isEmpty())
             <span class="text-sm text-espresso-soft">/ {{ $product->size_label }}</span>
@@ -39,7 +39,7 @@
 
     {{-- stock status --}}
     <p class="mt-4 flex items-center gap-2.5 text-sm" role="status">
-        <template x-if="current.stock < 1"><span class="flex items-center gap-2.5 text-[#9a4a35]"><span class="size-2 rounded-full bg-[#9a4a35]"></span> Out of stock</span></template>
+        <template x-if="current.stock < 1"><span class="flex items-center gap-2.5 text-rose-700"><span class="size-2 rounded-full bg-rose-700"></span> Out of stock</span></template>
         <template x-if="current.stock > 0 && current.low"><span class="flex items-center gap-2.5 text-amber-800"><span class="size-2 rounded-full bg-amber-500"></span> <span x-text="'Only ' + current.stock + ' left'"></span></span></template>
         <template x-if="current.stock > 0 && !current.low"><span class="flex items-center gap-2.5 text-sage-deep"><span class="size-2 rounded-full bg-sage-deep"></span> In stock, ready to ship</span></template>
         <noscript>{{ $initial['stock'] > 0 ? 'In stock' : 'Out of stock' }}</noscript>

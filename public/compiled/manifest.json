@@ -1,13 +1,6 @@
 {
-  "_models-GsLk3vLn.js": {
-    "file": "assets/models-GsLk3vLn.js",
-    "name": "models",
-    "imports": [
-      "resources/js/three/stage.js"
-    ]
-  },
-  "_preload-helper-nQK9-bxV.js": {
-    "file": "assets/preload-helper-nQK9-bxV.js",
+  "_preload-helper--U8o7qdd.js": {
+    "file": "assets/preload-helper--U8o7qdd.js",
     "name": "preload-helper"
   },
   "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-italic.woff2": {
@@ -97,7 +90,7 @@
     "isDynamicEntry": true
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-Ci2nraIO.css",
+    "file": "assets/admin-DvwCAC4B.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -115,7 +108,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CsEkcEIB.css",
+    "file": "assets/app-BdjoXNo1.css",
     "name": "app",
     "names": [
       "app.css"
@@ -139,56 +132,44 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-BN2xkIX8.js",
+    "file": "assets/admin-BP60HnOh.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "imports": [
-      "_preload-helper-nQK9-bxV.js"
+      "_preload-helper--U8o7qdd.js"
     ],
     "dynamicImports": [
       "node_modules/chart.js/dist/chart.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BnjlH9I2.js",
+    "file": "assets/app-COirrtGj.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
-      "_preload-helper-nQK9-bxV.js"
+      "_preload-helper--U8o7qdd.js"
     ],
     "dynamicImports": [
       "resources/js/three/stage.js",
-      "resources/js/three/hero.js",
-      "resources/js/three/viewer.js"
+      "resources/js/three/hero.js"
     ]
   },
   "resources/js/three/hero.js": {
-    "file": "assets/hero-DVqzcPFx.js",
+    "file": "assets/hero-DLvZBOXU.js",
     "name": "hero",
     "src": "resources/js/three/hero.js",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_models-GsLk3vLn.js",
       "resources/js/three/stage.js"
     ]
   },
   "resources/js/three/stage.js": {
-    "file": "assets/stage-BBNTV1Dj.js",
+    "file": "assets/stage-BRvPv_oc.js",
     "name": "stage",
     "src": "resources/js/three/stage.js",
     "isDynamicEntry": true
-  },
-  "resources/js/three/viewer.js": {
-    "file": "assets/viewer-BVDuu_TI.js",
-    "name": "viewer",
-    "src": "resources/js/three/viewer.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_models-GsLk3vLn.js",
-      "resources/js/three/stage.js"
-    ]
   }
 }

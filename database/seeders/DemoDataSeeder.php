@@ -269,7 +269,7 @@ class DemoDataSeeder extends Seeder
             ['announcement', null, 'New: Daily Shield Mineral SPF 50 — sheer protection, no white cast', null, null, null, null],
             ['announcement', null, 'Enjoy 10% off your first order with code WELCOME10', null, null, null, null],
             ['hero', 'The new ritual of radiance', "Skin that glows\n*from within*", 'Clinically considered formulas with pure botanical actives — designed to reveal your most luminous skin.', null, 'Shop the collection', route('shop.index', [], false)],
-            ['story', 'Our philosophy', 'Fewer ingredients. *More intention.*', "Lumière began with a simple belief: skin thrives on less. Each formula is built around a short list of proven actives, blended in small batches and tested on sensitive skin.\n\nNo fillers, no synthetic fragrance — only what your skin can truly use.", 'demo/banners/story.webp', 'Read our story', route('about', [], false)],
+            ['story', 'Skincare for every routine', 'Find what feels right for your skin.', "Explore skincare from the brands you love, with options for different routines, needs, and preferences. Compare ingredients, learn how to use each product, and choose what works for you.", 'demo/banners/story.webp', 'Explore skincare', route('shop.index', [], false)],
             ['promo', 'Limited edition', 'The evening *renewal* ritual', 'Pair our Renewal Retinol Night Serum with the Midnight Recovery Night Cream and wake up to smoother, rested skin.', 'demo/banners/promo.webp', 'Shop night care', route('shop.index', ['concern' => 'anti-ageing'], false)],
         ];
 

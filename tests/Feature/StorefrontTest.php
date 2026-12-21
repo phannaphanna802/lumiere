@@ -20,6 +20,20 @@ class StorefrontTest extends TestCase
         $this->get('/this-page-does-not-exist')->assertNotFound();
     }
 
+    public function test_product_pages_use_photos_and_homepage_keeps_3d_visualization(): void
+    {
+        $product = $this->product(10, '40.00', null, ['model_type' => 'serum']);
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertDontSee('data-viewer-stage')
+            ->assertDontSee('3D view');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-hero-stage', false);
+    }
+
     public function test_admin_dashboard_link_is_only_shown_to_active_staff_with_dashboard_access(): void
     {
         foreach (['super-admin', 'admin', 'staff'] as $role) {

@@ -22,7 +22,7 @@ class NewsletterController extends Controller
 
         // Same answer whether or not the e-mail was already subscribed (no enumeration).
         return redirect()->to(url()->previous().'#newsletter')
-            ->with('newsletter_success', 'Thank you for subscribing to the Lumière journal.');
+            ->with('newsletter_success', 'Thank you for subscribing to the skincare journal.');
     }
 
     public function unsubscribe(string $token): RedirectResponse

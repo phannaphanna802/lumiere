@@ -1,13 +1,14 @@
 /**
- * LUMIÈRE SKINCARE - storefront JavaScript (ES modules, bundled by Vite).
+ * Storefront JavaScript (ES modules, bundled by Vite).
  *
  *  - Alpine.js      small UI interactions (drawer, modal, gallery, filters)
  *  - GSAP           scroll + intro animations            (modules/animations.js)
- *  - Three.js       3D hero and product viewer, lazy loaded on demand (three/*)
+ *  - Three.js       homepage 3D hero, lazy loaded on demand (three/*)
  *
  * Laravel renders every page with Blade; JavaScript only enhances it.
  */
 import Alpine from 'alpinejs';
+import { registerThemeToggle } from './modules/theme.js';
 import { initAnimations, revealInserted } from './modules/animations.js';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
@@ -30,6 +31,8 @@ async function request(url, { method = 'GET', body = null, json = true } = {}) {
 /* ------------------------------------------------------------------ stores */
 
 document.addEventListener('alpine:init', () => {
+    registerThemeToggle(Alpine);
+
     Alpine.store('toast', {
         items: [],
         push(message, type = 'success') {
@@ -180,21 +183,16 @@ document.addEventListener('alpine:init', () => {
         increase() { this.qty = Math.min(this.maxQty, this.qty + 1); },
     }));
 
-    // Product gallery with hover zoom + 3D tab.
-    Alpine.data('gallery', (images, has3d = false) => ({
+    // Product photo gallery with hover zoom.
+    Alpine.data('gallery', (images) => ({
         images,
         active: 0,
         mode: 'photo',
         zoomed: false,
         origin: '50% 50%',
-        has3d,
         select(index) {
             this.active = index;
             this.mode = 'photo';
-        },
-        show3d() {
-            this.mode = '3d';
-            this.$nextTick(() => window.dispatchEvent(new CustomEvent('lumiere:viewer')));
         },
         move(event) {
             const rect = event.currentTarget.getBoundingClientRect();
@@ -309,22 +307,3 @@ if (hero) {
     document.readyState === 'complete' ? start() : window.addEventListener('load', start, { once: true });
 }
 
-const mountViewers = () => {
-    document.querySelectorAll('[data-viewer-stage]').forEach((viewer) => {
-        if (viewer.offsetParent !== null) {
-            mount3d(viewer, () => import('./three/viewer.js').then((m) => m.initViewer));
-        }
-    });
-};
-
-window.addEventListener('lumiere:viewer', mountViewers);
-
-document.querySelectorAll('[data-viewer-stage][data-autoload]').forEach((viewer) => {
-    const io = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-            io.disconnect();
-            whenIdle(mountViewers);
-        }
-    }, { rootMargin: '200px' });
-    io.observe(viewer);
-});

@@ -4,11 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#F7F5F2">
     <title>Admin sign in · {{ setting('store_name', config('app.name')) }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    @include('partials.theme-bootstrap')
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body class="grid min-h-screen place-items-center px-4 py-10">
+    <button x-data="themeToggle" x-cloak type="button" @click="toggle()"
+        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+        :aria-pressed="isDark.toString()" title="Toggle color theme"
+        class="a-icon-btn fixed right-4 top-4 z-10 size-10 rounded-xl border border-line bg-white shadow-card">
+        <span x-show="!isDark"><x-icon name="moon" size="18" /></span>
+        <span x-show="isDark"><x-icon name="sun" size="18" /></span>
+    </button>
     <main class="w-full max-w-sm">
         <div class="mb-8 text-center">
             <span class="mx-auto grid size-12 place-items-center rounded-xl bg-brand text-2xl text-white" style="font-family: Georgia, serif">{{ Str::substr(setting('store_name', config('app.name')), 0, 1) }}</span>

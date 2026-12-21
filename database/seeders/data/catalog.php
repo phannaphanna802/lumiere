@@ -4,7 +4,7 @@
 |--------------------------------------------------------------------------
 | DEMO catalogue
 |--------------------------------------------------------------------------
-| Fictional sample products for the Lumière demo store. Names, prices,
+| Fictional sample products for a skincare demo store. Names, prices,
 | descriptions and ingredient lists are illustrative only.
 */
 

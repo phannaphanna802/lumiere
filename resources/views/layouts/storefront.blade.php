@@ -7,7 +7,8 @@
     @php $storeName = setting('store_name', config('app.name')); @endphp
     <title>@hasSection('title')@yield('title') · {{ $storeName }}@else{{ $storeName }} · {{ setting('store_tagline') }}@endif</title>
     <meta name="description" content="@yield('meta_description', setting('store_tagline'))">
-    <meta name="theme-color" content="#F8F5EF">
+    <meta name="theme-color" content="#F7F5F2">
+    @include('partials.theme-bootstrap')
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     {{-- Runs before first paint: enables JS-only styles, skips the intro on later pages. --}}
@@ -79,7 +80,7 @@
                                 @foreach ($navCategories as $category)
                                     <a href="{{ route('shop.index', ['category' => $category->slug]) }}" class="block rounded-xl px-4 py-2.5 text-sm transition hover:bg-ivory">{{ $category->name }}</a>
                                 @endforeach
-                                <a href="{{ route('shop.index', ['sale' => 1]) }}" class="block rounded-xl px-4 py-2.5 text-sm text-[#9a4a35] transition hover:bg-ivory">Special offers</a>
+                                <a href="{{ route('shop.index', ['sale' => 1]) }}" class="block rounded-xl px-4 py-2.5 text-sm text-champagne-deep transition hover:bg-ivory">Special offers</a>
                             </div>
                         </div>
                     </div>
@@ -124,7 +125,14 @@
                         />
                     </a>
                 @endif
-                <button type="button" class="grid size-11 place-items-center rounded-full transition hover:bg-cream" @click="$store.ui.search = true; $nextTick(() => document.getElementById('site-search').focus())" aria-label="Search">
+                <button x-data="themeToggle" x-cloak type="button" @click="toggle()"
+                   :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                   :aria-pressed="isDark.toString()" title="Toggle color theme"
+                   class="grid size-10 place-items-center rounded-full transition hover:bg-cream sm:size-11">
+                   <span x-show="!isDark"><x-icon name="moon" /></span>
+                   <span x-show="isDark"><x-icon name="sun" /></span>
+                </button>
+                <button type="button" class="grid size-10 place-items-center rounded-full transition hover:bg-cream sm:size-11" @click="$store.ui.search = true; $nextTick(() => document.getElementById('site-search').focus())" aria-label="Search">
                     <x-icon name="search" />
                 </button>
                 <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="hidden size-11 place-items-center rounded-full transition hover:bg-cream sm:grid" aria-label="{{ auth()->check() ? 'My account' : 'Sign in' }}">
@@ -134,7 +142,7 @@
                     <x-icon name="heart" />
                     <span data-wishlist-count class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-champagne px-1 text-[0.6rem] font-medium {{ $wishlistCount ? '' : 'hidden' }}">{{ $wishlistCount }}</span>
                 </a>
-                <a href="{{ route('cart.index') }}" @click.prevent="$store.cart.show()" class="relative -mr-2 grid size-11 place-items-center rounded-full transition hover:bg-cream" aria-label="Shopping bag">
+                <a href="{{ route('cart.index') }}" @click.prevent="$store.cart.show()" class="relative grid size-10 place-items-center rounded-full transition hover:bg-cream sm:-mr-2 sm:size-11" aria-label="Shopping bag">
                     <x-icon name="bag" />
                     <span class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-espresso px-1 text-[0.6rem] font-medium text-ivory"
                         x-show="$store.cart.count > 0" x-text="$store.cart.count" @if (! $cartCount) style="display:none" @endif>{{ $cartCount }}</span>
@@ -160,11 +168,11 @@
         <section id="newsletter" class="scroll-mt-24 bg-espresso text-ivory">
             <div class="shell grid gap-10 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
                 <div data-reveal>
-                    <p class="eyebrow !text-champagne">The Lumière journal</p>
+                    <p class="eyebrow !text-champagne">The skincare journal</p>
                     <h2 class="heading mt-5 max-w-xl">Rituals, launches and quiet <em class="font-normal italic text-champagne">little luxuries</em>.</h2>
                 </div>
                 <div data-reveal data-delay="0.1">
-                    <p class="lead max-w-md !text-ivory/70">Join our list for early access to new formulas and members-only offers. One thoughtful letter a month, never more.</p>
+                    <p class="lead max-w-md text-ivory/70">Join our list for early access to new formulas and members-only offers. One thoughtful letter a month, never more.</p>
                     @if (session('newsletter_success'))
                         <p class="mt-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-sm" role="status">
                             <x-icon name="check-circle" class="text-champagne" /> {{ session('newsletter_success') }}
@@ -175,13 +183,13 @@
                             <label for="newsletter-email" class="sr-only">E-mail address</label>
                             <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Your e-mail address"
                                 value="{{ $errors->newsletter->any() ? old('email') : '' }}"
-                                class="min-h-12 flex-1 rounded-full border border-white/25 bg-transparent px-6 text-sm text-ivory placeholder:text-ivory/45 focus:border-champagne focus:outline-none">
+                                class="min-h-12 flex-1 rounded-full border border-white/25 bg-transparent px-6 text-sm text-ivory placeholder:text-ivory/70 focus:border-champagne focus:outline-none">
                             <button type="submit" class="btn btn-champagne">Subscribe</button>
                         </form>
                         @if ($errors->newsletter->any())
                             <p class="mt-3 text-sm text-red-300" role="alert">{{ $errors->newsletter->first('email') }}</p>
                         @endif
-                        <p class="mt-4 text-xs text-ivory/45">By subscribing you agree to our <a class="underline underline-offset-4" href="{{ route('pages.show', 'privacy-policy') }}">privacy policy</a>. Unsubscribe at any time.</p>
+                        <p class="mt-4 text-xs text-ivory/70">By subscribing you agree to our <a class="underline underline-offset-4" href="{{ route('pages.show', 'privacy-policy') }}">privacy policy</a>. Unsubscribe at any time.</p>
                     @endif
                 </div>
             </div>
@@ -206,7 +214,7 @@
             </div>
 
             <nav aria-label="Shop">
-                <h3 class="eyebrow !text-espresso">Shop</h3>
+                <h3 class="eyebrow text-espresso">Shop</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
                     <li><a class="transition hover:text-espresso" href="{{ route('shop.index') }}">All products</a></li>
                     @foreach ($navCategories as $category)
@@ -216,7 +224,7 @@
             </nav>
 
             <nav aria-label="Customer care">
-                <h3 class="eyebrow !text-espresso">Customer care</h3>
+                <h3 class="eyebrow text-espresso">Customer care</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
                     <li><a class="transition hover:text-espresso" href="{{ route('about') }}">About us</a></li>
                     <li><a class="transition hover:text-espresso" href="{{ route('contact') }}">Contact</a></li>
@@ -228,7 +236,7 @@
             </nav>
 
             <div>
-                <h3 class="eyebrow !text-espresso">Visit &amp; contact</h3>
+                <h3 class="eyebrow text-espresso">Visit &amp; contact</h3>
                 <ul class="mt-5 space-y-3 text-sm text-espresso-soft">
                     @if (setting('contact_address'))
                         <li class="flex gap-3"><x-icon name="pin" :size="16" class="mt-0.5" /> <span>{{ setting('contact_address') }}</span></li>

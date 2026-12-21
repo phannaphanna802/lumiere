@@ -47,11 +47,11 @@ export function createStage(container, { fov = 30, distance = 8 } = {}) {
     scene.environmentIntensity = 0.9;
     pmrem.dispose();
 
-    const key = new THREE.DirectionalLight('#fff3e0', 2.4);
+    const key = new THREE.DirectionalLight('#F7F5F2', 2.4);
     key.position.set(-4, 6, 5);
     const rim = new THREE.DirectionalLight('#ffffff', 1.3);
     rim.position.set(5, 3, -4);
-    const fill = new THREE.HemisphereLight('#fffaf2', '#d6c2a2', 0.55);
+    const fill = new THREE.HemisphereLight('#F7F5F2', '#1F3A5F', 0.55);
     scene.add(key, rim, fill);
 
     const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 60);

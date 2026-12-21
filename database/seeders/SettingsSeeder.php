@@ -19,8 +19,8 @@ class SettingsSeeder extends Seeder
     {
         $defaults = [
             'store' => [
-                'store_name' => 'Lumière Skincare',
-                'store_tagline' => 'Considered skincare for luminous, healthy skin.',
+                'store_name' => 'Skincare Store',
+                'store_tagline' => 'Skincare for every routine and skin type.',
                 'store_logo' => null,
                 'currency_code' => 'USD',
                 'currency_symbol' => '$',
@@ -33,14 +33,14 @@ class SettingsSeeder extends Seeder
                 'payment_cod_enabled' => '1',
                 'payment_bank_transfer_enabled' => '1',
                 'bank_name' => 'DEMO Bank of Phnom Penh',
-                'bank_account_name' => 'Lumiere Skincare Co., Ltd. (DEMO)',
+                'bank_account_name' => 'Skincare Store (DEMO)',
                 'bank_account_number' => '000 123 456 789',
                 'bank_instructions' => 'Use your order number as the transfer reference, then upload the payment slip from your order page.',
-                'mail_from_name' => 'Lumière Skincare',
-                'mail_from_address' => 'hello@lumiere.test',
+                'mail_from_name' => 'Skincare Store',
+                'mail_from_address' => 'hello@skincare-store.test',
             ],
             'contact' => [
-                'contact_email' => 'hello@lumiere.test',
+                'contact_email' => 'hello@skincare-store.test',
                 'contact_phone' => '+855 23 000 000',
                 'contact_address' => 'No. 12, Street 240, Phnom Penh, Cambodia (DEMO address)',
                 'contact_hours' => 'Monday – Saturday, 9:00 – 18:00',

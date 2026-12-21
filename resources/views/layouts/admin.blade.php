@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#F7F5F2">
     <title>@yield('title', 'Dashboard') · {{ setting('store_name', config('app.name')) }} Admin</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    @include('partials.theme-bootstrap')
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('head')
 </head>
@@ -104,6 +106,12 @@
             </form>
 
             <div class="ml-auto flex items-center gap-1 sm:gap-2">
+                <button x-data="themeToggle" x-cloak type="button" @click="toggle()"
+                    :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                    :aria-pressed="isDark.toString()" title="Toggle color theme" class="a-icon-btn">
+                    <span x-show="!isDark"><x-icon name="moon" size="18" /></span>
+                    <span x-show="isDark"><x-icon name="sun" size="18" /></span>
+                </button>
                 {{-- Notification centre --}}
                 <div class="relative" x-data="dropdown" @keydown.escape="close()" @click.outside="close()">
                     <button type="button" class="a-icon-btn relative" @click="toggle()" :aria-expanded="open" aria-label="Notifications ({{ $unreadCount }} unread)">

@@ -1,5 +1,5 @@
 /* =====================================================================
-   LUMIÈRE ADMIN - light SaaS dashboard theme (Tailwind CSS v4)
+   Admin dashboard theme (Tailwind CSS v4)
    Separate bundle: the storefront never downloads these styles.
    ===================================================================== */
 @import 'tailwindcss' source(none);
@@ -16,28 +16,77 @@
 @theme {
     --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    --color-ink: #1f1a17;
-    --color-ink-soft: #6b625c;
-    --color-ink-faint: #9b928b;
-    --color-canvas: #f7f6f3;
-    --color-line: #e9e5df;
-    --color-brand: #342b27;
-    --color-accent: #a98f66;
-    --color-accent-soft: #f3ece0;
-    --color-sage: #6f7c62;
+    --color-ink: #0B1320;
+    --color-ink-soft: #1F3A5F;
+    --color-ink-faint: #66758A;
+    --color-canvas: #F7F5F2;
+    --color-line: #E1E6EC;
+    --color-brand: #0B1320;
+    --color-accent: #2A9D8F;
+    --color-accent-soft: #E5F3F0;
+    --color-sage: #2A9D8F;
 
-    --shadow-card: 0 1px 2px rgb(31 26 23 / 0.04), 0 1px 1px rgb(31 26 23 / 0.03);
-    --shadow-pop: 0 12px 32px -8px rgb(31 26 23 / 0.18), 0 2px 6px rgb(31 26 23 / 0.06);
+    --shadow-card: 0 1px 2px rgb(11 19 32 / 0.04), 0 8px 24px -16px rgb(11 19 32 / 0.16);
+    --shadow-pop: 0 16px 40px -10px rgb(11 19 32 / 0.2), 0 2px 6px rgb(11 19 32 / 0.06);
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-ink: #F7F5F2;
+    --color-ink-soft: #C0CEDD;
+    --color-ink-faint: #91A4B8;
+    --color-canvas: #0B1320;
+    --color-line: #29415B;
+    --color-brand: #FFB703;
+    --color-accent: #2A9D8F;
+    --color-accent-soft: #163B45;
+    --color-sage: #2A9D8F;
+    --color-white: #14243A;
+    --color-stone-50: #14243A;
+    --color-stone-100: #1B3048;
+    --color-stone-200: #29415B;
+    --color-stone-300: #49637D;
+    --color-stone-400: #8396AA;
+    --color-stone-500: #A9B8C8;
+    --color-stone-600: #C2CFDB;
+    --color-stone-700: #D7E1EA;
+    --color-stone-800: #E9EFF4;
+    --color-stone-900: #F7F5F2;
+    --color-emerald-50: #12392F;
+    --color-emerald-200: #286953;
+    --color-emerald-700: #87D8B3;
+    --color-emerald-900: #C7F5DD;
+    --color-rose-50: #3A1D29;
+    --color-rose-200: #793D52;
+    --color-rose-600: #FF9BB2;
+    --color-rose-700: #FFB0C1;
+    --color-rose-900: #FFE2E9;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -16px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 16px 40px -10px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+:root[data-theme='dark'] .text-white {
+    color: #F7F5F2;
+}
+
+:root[data-theme='dark'] .a-btn-primary,
+:root[data-theme='dark'] .a-page[aria-current='page'],
+:root[data-theme='dark'] .a-tab[aria-current='page'],
+:root[data-theme='dark'] .a-tab.is-active,
+:root[data-theme='dark'] .bg-brand.text-white {
+    color: #0B1320;
 }
 
 @layer base {
     html {
         -webkit-text-size-adjust: 100%;
+        color-scheme: light;
     }
 
     body {
         @apply bg-canvas font-sans text-[0.875rem] leading-normal text-ink antialiased;
         font-feature-settings: 'cv11', 'ss01';
+        transition: background-color 180ms ease, color 180ms ease;
     }
 
     [x-cloak] {
@@ -61,7 +110,7 @@
 @layer components {
     /* Surfaces ------------------------------------------------------ */
     .a-card {
-        @apply rounded-xl border border-line bg-white shadow-card;
+        @apply rounded-2xl border border-line bg-white shadow-card;
     }
 
     .a-card-head {
@@ -78,11 +127,11 @@
 
     /* Buttons ------------------------------------------------------- */
     .a-btn {
-        @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white px-3.5 text-[0.82rem] font-medium text-ink shadow-card transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-4 text-[0.82rem] font-medium text-ink shadow-card transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .a-btn-primary {
-        @apply border-brand bg-brand text-white hover:bg-[#1f1916];
+        @apply border-brand bg-brand text-white hover:bg-[#1F3A5F];
     }
 
     .a-btn-danger {
@@ -98,7 +147,7 @@
     }
 
     .a-icon-btn {
-        @apply inline-grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft transition hover:bg-stone-100 hover:text-ink;
+        @apply inline-grid size-9 shrink-0 place-items-center rounded-xl text-ink-soft transition hover:bg-stone-100 hover:text-ink;
     }
 
     /* Forms --------------------------------------------------------- */
@@ -115,12 +164,12 @@
     }
 
     .a-input {
-        @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-[0.875rem] text-ink shadow-card transition placeholder:text-ink-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:bg-stone-50 disabled:text-ink-soft;
+        @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[0.875rem] text-ink shadow-card transition placeholder:text-ink-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:bg-stone-50 disabled:text-ink-soft;
     }
 
     select.a-input {
         @apply appearance-none bg-no-repeat pr-9;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b625c' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231F3A5F' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
         background-position: right 0.65rem center;
     }
 
@@ -187,7 +236,7 @@
     }
 
     .a-nav-link {
-        @apply flex h-9 items-center gap-3 rounded-lg px-3 text-[0.84rem] font-medium text-ink-soft transition hover:bg-stone-100 hover:text-ink;
+        @apply flex h-10 items-center gap-3 rounded-xl px-3 text-[0.84rem] font-medium text-ink-soft transition hover:bg-stone-100 hover:text-ink;
     }
 
     .a-nav-link[aria-current='page'] {
@@ -252,7 +301,7 @@
 
 /* Pagination rendered by partials/admin-pagination */
 .a-page {
-    @apply inline-grid h-8 min-w-8 place-items-center rounded-lg border border-line bg-white px-2 text-xs font-medium;
+    @apply inline-grid h-9 min-w-9 place-items-center rounded-xl border border-line bg-white px-2 text-xs font-medium;
 }
 
 .a-page[aria-current='page'] {
@@ -280,7 +329,7 @@
     font-size: 0.9rem;
     line-height: 1;
     letter-spacing: 0.1em;
-    background: linear-gradient(90deg, var(--color-accent) calc(var(--rating) / 5 * 100%), #ddd6cc calc(var(--rating) / 5 * 100%));
+    background: linear-gradient(90deg, #FFB703 calc(var(--rating) / 5 * 100%), #d8dfe6 calc(var(--rating) / 5 * 100%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

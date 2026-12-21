@@ -6,8 +6,8 @@
         {{-- animated background --}}
         <div class="pointer-events-none absolute inset-0" aria-hidden="true">
             <div class="orb left-[-10%] top-[8%] size-[38rem] bg-cream"></div>
-            <div class="orb right-[-6%] top-[18%] size-[34rem] bg-champagne/50" style="animation-delay:-6s"></div>
-            <div class="orb bottom-[-18%] left-[32%] size-[30rem] bg-sage/30" style="animation-delay:-11s"></div>
+            <div class="orb right-[-6%] top-[18%] size-[34rem] bg-champagne/20" style="animation-delay:-6s"></div>
+            <div class="orb bottom-[-18%] left-[32%] size-[30rem] bg-sage/15" style="animation-delay:-11s"></div>
         </div>
 
         <div class="shell relative grid min-h-[calc(100svh-2.5rem)] items-center gap-6 pb-14 pt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pb-20">
@@ -41,7 +41,7 @@
             <div class="relative order-1 lg:order-2">
                 <div data-hero-stage class="stage-3d mx-auto aspect-square w-full max-w-[21rem] sm:max-w-md lg:aspect-[4/5] lg:max-w-none"
                     data-model="{{ $heroProduct?->model_type ?? 'serum' }}"
-                    data-color="{{ $heroProduct?->model_color ?? '#d9a45b' }}"
+                    data-color="{{ $heroProduct?->model_color ?? '#FFB703' }}"
                     data-name="{{ $heroProduct?->name ?? setting('store_name') }}">
                     <div class="stage-fallback absolute inset-[9%] overflow-hidden rounded-[50%_50%_2rem_2rem/38%_38%_2rem_2rem]">
                         <img src="{{ $heroProduct?->image_url ?? asset('images/placeholder.svg') }}" alt="{{ $heroProduct?->name }}" class="size-full object-cover" fetchpriority="high" width="1024" height="1024">
@@ -142,7 +142,7 @@
         </section>
     @endif
 
-    {{-- ============================================================ 8. BRAND STORY --}}
+    {{-- ============================================================ 8. STORE STORY --}}
     @if ($story)
         <section class="bg-cream">
             <div class="shell grid items-center gap-12 py-24 lg:grid-cols-2 lg:gap-24 lg:py-36">
@@ -241,7 +241,7 @@
                             <figcaption class="mt-8 flex items-center gap-4 border-t border-line pt-6">
                                 <span class="grid size-11 place-items-center rounded-full bg-cream font-serif text-lg">{{ Str::upper(Str::substr($review->user?->name ?? 'L', 0, 1)) }}</span>
                                 <span class="min-w-0">
-                                    <span class="block text-sm font-medium">{{ $review->user?->name ?? 'Lumière customer' }}</span>
+                                    <span class="block text-sm font-medium">{{ $review->user?->name ?? 'Skincare customer' }}</span>
                                     @if ($review->product)
                                         <a href="{{ route('products.show', $review->product) }}" class="block truncate text-xs text-espresso-soft hover:text-espresso">on {{ $review->product->name }}@if ($review->is_verified_purchase) · Verified buyer @endif</a>
                                     @endif
@@ -258,10 +258,10 @@
     @if ($promo)
         <section class="shell pb-24 lg:pb-36">
             <div class="relative grid overflow-hidden rounded-[2.5rem] bg-sage/45 lg:grid-cols-2" data-reveal="scale">
-                <div class="flex flex-col justify-center p-9 sm:p-14 lg:p-20">
-                    <p class="eyebrow !text-espresso/70">{{ $promo->eyebrow }}</p>
+                <div class="promo-copy flex flex-col justify-center p-9 sm:p-14 lg:p-20">
+                    <p class="eyebrow text-espresso/70">{{ $promo->eyebrow }}</p>
                     <h2 class="heading mt-5">{{ emphasis($promo->title) }}</h2>
-                    <p class="lead mt-6 max-w-md !text-espresso/75">{{ $promo->subtitle }}</p>
+                    <p class="lead mt-6 max-w-md text-espresso/75">{{ $promo->subtitle }}</p>
                     <div class="mt-9">
                         <a href="{{ $promo->link ?: route('shop.index') }}" class="btn btn-primary">{{ $promo->cta_label ?: 'Shop now' }}</a>
                     </div>

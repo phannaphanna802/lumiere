@@ -2,14 +2,13 @@
 
 @section('title', $product->meta_title ?: $product->name)
 {{-- The value must never be null: @section('name', null) would open a block section that is never closed. --}}
-@section('meta_description', (string) ($product->meta_description ?: $product->short_description ?: $product->name.' by '.setting('store_name', 'LUMIÈRE')))
+@section('meta_description', (string) ($product->meta_description ?: $product->short_description ?: $product->name.' — Skincare Store'))
 
 @php
     $images = $product->images->map(fn ($image) => ['url' => $image->url, 'alt' => $image->alt ?: $product->name])->values();
     if ($images->isEmpty()) {
         $images = collect([['url' => $product->image_url, 'alt' => $product->name]]);
     }
-    $has3d = $product->has3dModel();
     $inWishlist = app(\App\Services\WishlistService::class)->has($product);
     $totalReviews = (int) $ratingBreakdown->sum();
 @endphp
@@ -27,8 +26,8 @@
     </div>
 
     <section class="shell grid gap-10 pb-20 pt-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28 xl:gap-24">
-        {{-- ============================== gallery + zoom + 3D viewer --}}
-        <div x-data="gallery(@js($images), @js($has3d))" class="lg:sticky lg:top-28 lg:self-start">
+        {{-- ============================== photo gallery + zoom --}}
+        <div x-data="gallery(@js($images))" class="lg:sticky lg:top-28 lg:self-start">
             <div class="flex flex-col-reverse gap-4 sm:flex-row">
                 <div class="snap-row flex gap-3 overflow-x-auto sm:w-20 sm:flex-col sm:overflow-visible" role="tablist" aria-label="Product images">
                     @foreach ($images as $i => $image)
@@ -38,13 +37,6 @@
                             <img src="{{ $image['url'] }}" alt="{{ $image['alt'] }} – image {{ $i + 1 }}" class="size-full object-cover" width="160" height="160" loading="lazy">
                         </button>
                     @endforeach
-                    @if ($has3d)
-                        <button type="button" role="tab" @click="show3d()" :aria-selected="(mode === '3d').toString()"
-                            class="grid size-[4.5rem] shrink-0 place-items-center rounded-2xl border-2 bg-cream text-espresso transition sm:size-20"
-                            :class="mode === '3d' ? 'border-espresso' : 'border-transparent hover:border-champagne'">
-                            <span class="flex flex-col items-center gap-1 text-[0.58rem] font-medium uppercase tracking-[0.18em]"><x-icon name="cube" :size="20" /> 3D view</span>
-                        </button>
-                    @endif
                 </div>
 
                 <div class="relative flex-1 overflow-hidden rounded-[2rem] bg-cream">
@@ -56,23 +48,8 @@
                     </div>
                     <span x-show="mode === 'photo'" class="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 rounded-full bg-white/85 px-3.5 py-2 text-[0.6rem] uppercase tracking-[0.2em] backdrop-blur lg:flex"><x-icon name="zoom" :size="13" /> Hover to zoom</span>
 
-                    {{-- interactive 3D viewer (Three.js is downloaded only when this tab is opened) --}}
-                    @if ($has3d)
-                        <div x-show="mode === '3d'" x-cloak class="aspect-square sm:aspect-[4/5]">
-                            <div data-viewer-stage data-interactive tabindex="0" class="stage-3d size-full"
-                                data-model="{{ $product->model_type }}" data-color="{{ $product->model_color }}" data-name="{{ $product->name }}"
-                                aria-label="Interactive 3D view of {{ $product->name }}. Drag to rotate.">
-                                <div class="stage-fallback absolute inset-0 grid place-items-center">
-                                    <span class="size-8 animate-spin rounded-full border-2 border-champagne border-t-espresso [.is-fallback_&]:hidden"></span>
-                                    <p class="hidden px-8 text-center text-sm text-espresso-soft [.is-fallback_&]:block">3D preview is not available on this device. Please use the photo gallery.</p>
-                                </div>
-                            </div>
-                            <span class="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/85 px-3.5 py-2 text-[0.6rem] uppercase tracking-[0.2em] backdrop-blur"><x-icon name="rotate" :size="13" /> Drag to rotate</span>
-                        </div>
-                    @endif
-
                     @if ($product->is_on_sale && ! $product->hasVariants())
-                        <span class="tag absolute left-4 top-4 bg-white text-[#9a4a35]">−{{ $product->discount_percent }}%</span>
+                        <span class="tag absolute left-4 top-4 bg-[#FFB703] text-[#0B1320]">−{{ $product->discount_percent }}%</span>
                     @endif
                 </div>
             </div>
