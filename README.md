@@ -223,4 +223,5 @@ CSRF លើគ្រប់ form · Form Request validation · Eloquent/bound par
 
 `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `FORCE_HTTPS=true`, `SHOP_REQUIRE_VERIFIED_EMAIL=true`, កំណត់ SMTP, `php artisan optimize`, cron `* * * * * php artisan schedule:run` (លុប guest cart ចាស់ៗ), queue worker បើប្តូរ `QUEUE_CONNECTION` ពី `sync`។
 #   l u m i e r e  
+ #   l u m i e r e  
  
