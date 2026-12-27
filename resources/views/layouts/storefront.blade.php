@@ -364,6 +364,9 @@
         </template>
     </div>
 
+    @if ($supportChatEnabled)
+        @include('components.support-chat')
+    @endif
     @stack('scripts')
 </body>
 </html>

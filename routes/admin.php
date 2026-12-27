@@ -27,6 +27,8 @@ Route::middleware('admin')->group(function () {
     Route::view('/my-account', 'admin.settings.account')->name('account');
 
     Route::get('/', Admin\DashboardController::class)->middleware('can:dashboard.view')->name('dashboard');
+    Route::get('/ai-support', [Admin\AiSupportController::class, 'edit'])->middleware('can:settings.manage')->name('ai-support.edit');
+    Route::put('/ai-support', [Admin\AiSupportController::class, 'update'])->middleware(['can:settings.manage', 'throttle:forms'])->name('ai-support.update');
 
     /* Catalog */
     Route::middleware('can:products.manage')->group(function () {

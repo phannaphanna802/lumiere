@@ -66,6 +66,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('cart', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('coupon', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('checkout', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('ai-chat', fn (Request $request) => Limit::perMinute(12)->by($request->session()->getId() ?: $request->ip()));
     }
 
     /** "From" name / address can be changed in Admin > Settings without touching .env. */

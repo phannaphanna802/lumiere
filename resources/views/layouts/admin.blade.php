@@ -41,6 +41,7 @@
         ],
         'System' => [
             ['admin.settings.edit', 'Settings', 'settings', 'settings.manage', 'admin.settings.*'],
+            ['admin.ai-support.edit', 'AI support', 'message', 'settings.manage', 'admin.ai-support.*'],
             ['admin.users.index', 'Users', 'shield', 'users.manage', 'admin.users.*'],
             ['admin.roles.index', 'Roles & permissions', 'key', 'users.manage', 'admin.roles.*'],
             ['admin.activity', 'Activity log', 'activity', 'users.manage', 'admin.activity'],

@@ -255,6 +255,36 @@ document.addEventListener('alpine:init', () => {
     // Checkout: the totals of each delivery method are rendered by the server;
     // this only switches which one is visible.
     Alpine.data('checkout', (delivery, payment) => ({ delivery, payment }));
+
+    Alpine.data('supportChat', (endpoint) => ({
+        open: false,
+        busy: false,
+        draft: '',
+        messages: [{ role: 'assistant', text: 'Hello! How can I help with products, shipping, or returns?' }],
+        async send() {
+            const message = this.draft.trim();
+            if (!message || this.busy) return;
+
+            this.messages.push({ role: 'user', text: message });
+            this.draft = '';
+            this.busy = true;
+            this.$nextTick(() => { this.$refs.messages.scrollTop = this.$refs.messages.scrollHeight; });
+
+            try {
+                const body = new FormData();
+                body.append('message', message);
+                const response = await request(endpoint, { method: 'POST', body });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.message || 'Please try again shortly.');
+                this.messages.push({ role: 'assistant', text: data.answer });
+            } catch (error) {
+                this.messages.push({ role: 'assistant', text: error.message || 'I could not reach support just now. Please try again.' });
+            } finally {
+                this.busy = false;
+                this.$nextTick(() => { this.$refs.messages.scrollTop = this.$refs.messages.scrollHeight; });
+            }
+        },
+    }));
 });
 
 window.Alpine = Alpine;

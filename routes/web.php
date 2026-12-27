@@ -25,6 +25,7 @@ Route::get('/about', [Storefront\PageController::class, 'about'])->name('about')
 Route::get('/faq', [Storefront\PageController::class, 'faq'])->name('faq');
 Route::get('/contact', [Storefront\PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [Storefront\PageController::class, 'sendContact'])->middleware('throttle:forms')->name('contact.send');
+Route::post('/support/chat', Storefront\SupportChatController::class)->middleware('throttle:ai-chat')->name('support.chat');
 
 Route::post('/newsletter', [Storefront\NewsletterController::class, 'store'])->middleware('throttle:forms')->name('newsletter.store');
 Route::get('/newsletter/unsubscribe/{token}', [Storefront\NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');

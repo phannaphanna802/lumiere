@@ -8,12 +8,14 @@ use App\Models\ActivityLog;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\AiUsageOverview;
 use App\Services\ReportService;
+use App\Services\SettingsService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(ReportService $reports): View
+    public function __invoke(ReportService $reports, AiUsageOverview $aiUsage, SettingsService $settings): View
     {
         $daily = $reports->sales('daily');
         $monthly = $reports->sales('monthly');
@@ -38,6 +40,7 @@ class DashboardController extends Controller
             'recentOrders' => Order::query()->latest()->limit(7)->get(),
             'lowStockProducts' => Product::query()->lowStock()->with('images')->orderBy('stock')->limit(5)->get(),
             'activities' => ActivityLog::query()->with('user:id,name')->latest('id')->limit(8)->get(),
+            'aiUsage' => $aiUsage->currentMonth($settings),
         ]);
     }
 }

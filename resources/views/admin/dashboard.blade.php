@@ -54,6 +54,36 @@
         <x-admin.stat label="Average order value" :value="money($thisMonth['average'])" icon="tag" hint="This month" />
     </div>
 
+    @if ($aiUsage['enabled'])
+        <section class="a-card mt-6">
+            <div class="a-card-head">
+                <div>
+                    <h2 class="a-card-title">AI usage overview</h2>
+                    <p class="text-xs text-ink-soft">Current month · {{ ucfirst($aiUsage['provider']) }} · {{ $aiUsage['configured'] ? 'Connected' : 'API key not configured' }}</p>
+                </div>
+                @can('settings.manage')
+                    <a href="{{ route('admin.ai-support.edit') }}" class="text-xs font-medium text-accent hover:underline">AI settings</a>
+                @endcan
+            </div>
+            <div class="a-card-body grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                <div><p class="text-xs text-ink-soft">Monthly budget</p><p class="mt-1 text-2xl font-semibold">${{ number_format($aiUsage['budget'], 2) }}</p></div>
+                <div><p class="text-xs text-ink-soft">Spent</p><p class="mt-1 text-2xl font-semibold">${{ number_format($aiUsage['spent'], 2) }}</p></div>
+                <div><p class="text-xs text-ink-soft">Remaining</p><p class="mt-1 text-2xl font-semibold">${{ number_format($aiUsage['remaining'], 2) }}</p></div>
+                <div><p class="text-xs text-ink-soft">AI requests</p><p class="mt-1 text-2xl font-semibold">{{ number_format($aiUsage['requests']) }}</p></div>
+                <div class="sm:col-span-2 xl:col-span-4">
+                    <div class="mb-2 flex items-center justify-between text-xs">
+                        <span class="font-medium">Monthly spending</span>
+                        <span>{{ $aiUsage['percent'] }}% used · ${{ number_format($aiUsage['budget'], 2) }} limit</span>
+                    </div>
+                    <div class="h-2 overflow-hidden rounded-full bg-stone-100" role="progressbar" aria-label="Monthly AI budget used" aria-valuenow="{{ $aiUsage['percent'] }}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="h-full rounded-full bg-accent transition-all" style="width: {{ $aiUsage['percent'] }}%"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-ink-faint">Gemini spend is estimated from token usage. FAQ answers, product lookups, and cached replies do not consume Gemini tokens.</p>
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Charts --}}
     <div class="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <section class="a-card xl:col-span-2">
